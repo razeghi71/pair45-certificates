@@ -1,0 +1,6 @@
+p=7: #J via point count N1=13,N2=59 -> 107; #Mumford pairs=107; |J(F_p)[2]|=1; |H|=107, |H[2]|=1, |H[3]|=1
+p=11: #J via point count N1=16,N2=122 -> 178; #Mumford pairs=178; |J(F_p)[2]|=2; |H|=178, |H[2]|=2, |H[3]|=1
+p=13: #J via point count N1=20,N2=178 -> 276; #Mumford pairs=276; |J(F_p)[2]|=2; |H|=276, |H[2]|=2, |H[3]|=3
+p=17: #J via point count N1=20,N2=318 -> 342; #Mumford pairs=342; |J(F_p)[2]|=2; |H|=342, |H[2]|=2, |H[3]|=3
+p=19: #J via point count N1=27,N2=405 -> 548; #Mumford pairs=548; |J(F_p)[2]|=2; |H|=548, |H[2]|=2, |H[3]|=1
+p=23: #J via point count N1=30,N2=586 -> 720; #Mumford pairs=720; |J(F_p)[2]|=8; |H|=720, |H[2]|=8, |H[3]|=3

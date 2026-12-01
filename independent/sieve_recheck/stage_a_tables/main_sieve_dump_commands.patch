@@ -1,0 +1,146 @@
+--- a/src/main.rs	2026-12-01 12:26:38.082431798 +0100
++++ b/src/main.rs	2026-12-01 12:14:38.661237330 +0100
+@@ -131,6 +131,17 @@
+     }
+     match args.get(1).map(|s| s.as_str()) {
+         Some("findvec") => findvec(),
++        Some("rdump2") => {
++            let spec: Vec<(u64,u32)> = args[2].split(',').map(|t| { let mut it = t.split(':'); (it.next().unwrap().parse().unwrap(), it.next().unwrap().parse().unwrap()) }).collect();
++            let lp: Vec<u64> = spec.iter().map(|x| x.0).collect(); let bm: Vec<u32> = spec.iter().map(|x| x.1).collect();
++            let lv: Vec<(u64,u32)> = args[3].split(',').map(|t| { let mut it = t.split(':'); (it.next().unwrap().parse().unwrap(), it.next().unwrap().parse().unwrap()) }).collect();
++            stagea::review_dump2(args[4].parse().unwrap(), &lp, &bm, &lv, 5.0);
++        }
++        Some("rdump") => {
++            let spec: Vec<(u64,u32)> = args[2].split(',').map(|t| { let mut it = t.split(':'); (it.next().unwrap().parse().unwrap(), it.next().unwrap().parse().unwrap()) }).collect();
++            let lp: Vec<u64> = spec.iter().map(|x| x.0).collect(); let bm: Vec<u32> = spec.iter().map(|x| x.1).collect();
++            for a in &args[3..] { stagea::review_dump(a.parse().unwrap(), &lp, &bm); }
++        }
+         Some("orders") => {
+             // orders qmin qmax: print q m factorisation for all good q
+             use rayon::prelude::*;
+@@ -181,9 +192,7 @@
+                 out: arg(&args, "--out", "stagea.out".to_string()),
+             };
+             let spot: String = arg(&args, "--spot", String::new());
+-            if args.iter().any(|a| a == "--checkw") {
+-                stagea::checkw(&p);
+-            } else if spot.is_empty() {
++            if spot.is_empty() {
+                 stagea::run(&p);
+             } else {
+                 stagea::spot(&p, &spot, arg(&args, "--n", 20usize), arg(&args, "--qlo", 3u64), arg(&args, "--qlimit", 3000u64));
+--- a/src/stagea.rs	2026-12-01 12:29:31.993442302 +0100
++++ b/src/stagea.rs	2026-12-01 12:14:38.627496151 +0100
+@@ -524,51 +524,61 @@
+     let _ = bmod;
+ }
+ 
+-/// Positive/negative control: for every Stage-A prime q (max level of every component), test the
+-/// residue of every known rational point of C directly against q's allowed set. Prints, per
+-/// point, the number of primes that accept / reject it.
+-pub fn checkw(p: &AParams) {
+-    use crate::common::{C_ONLY, C_RAT, WPTS};
+-    let primes = primes_between(cfg().qmin_a, p.qmax);
+-    let qds: Vec<QData> = primes.par_iter().filter_map(|&q| qdata(q, &p.lprimes, &p.bmax, p.cap, p.min_ratio)).collect();
+-    let pts: Vec<crate::common::Pt> = WPTS.iter().chain(C_ONLY.iter()).chain(C_RAT.iter()).copied().collect();
+-    println!("# control={} sqd={} primes used={}", cfg().name, cfg().sqd, qds.len());
+-    for pt in &pts {
+-        let (mut acc, mut rej, mut skip, mut wrong) = (0usize, vec![], 0usize, 0usize);
+-        for qd in &qds {
+-            let q = qd.q as i64;
+-            if pt.xd % q == 0 || pt.yd % q == 0 {
+-                skip += 1;
+-                continue;
+-            }
+-            let maxh: Vec<&Mat> = qd.comps.iter().map(|c| &c.hnf[c.bmax as usize]).collect();
+-            let mut code = 0u64;
+-            let mut mul = 1u64;
+-            for (ci, h) in maxh.iter().enumerate() {
+-                let mut v = [pt.v[0] as i128, pt.v[1] as i128, pt.v[2] as i128, pt.v[3] as i128];
+-                code += comp_code(h, &mut v) * mul;
+-                mul *= diag_prod(maxh[ci]);
+-            }
+-            if qd.codes.binary_search(&code).is_ok() {
+-                acc += 1;
+-            } else {
+-                rej.push(qd.q);
+-                // a rejection is only legitimate if P̃ itself violates the square condition
+-                let fp = crate::ff::Fp::new(qd.q);
+-                let y = fp.mul(fp.from_i64(pt.yn), fp.inv(fp.from_i64(pt.yd)));
+-                let t = fp.add(fp.mul(4, fp.mul(y, fp.inv(125 % qd.q))), 5 % qd.q);
+-                let ok = match cfg().sqd {
+-                    0 => true,
+-                    d => fp.legendre(fp.mul(fp.from_i64(d), t)) >= 0,
+-                };
+-                if ok {
+-                    wrong += 1;
++/// DEBUG DUMP (for the independent table check): per-comp HNFs and decoded allowed classes of q.
++pub fn review_dump(q: u64, lprimes: &[u64], bmax: &[u32]) {
++    let qd = match qdata(q, lprimes, bmax, 1usize << 22, 0.0) { Some(d) => d, None => { println!("Q {} NONE", q); return; } };
++    println!("Q {} {} {} {}", q, qd.npts_raw, qd.comps.len(), qd.codes.len());
++    for c in &qd.comps {
++        let h = &c.hnf[c.bmax as usize];
++        println!("C {} {} {}", c.l, c.bmax, h.iter().map(|r| r.iter().map(|x| x.to_string()).collect::<Vec<_>>().join(" ")).collect::<Vec<_>>().join(" "));
++    }
++    for &code0 in &qd.codes {
++        let mut code0 = code0;
++        let mut out = vec![];
++        for c in &qd.comps {
++            let h = &c.hnf[c.bmax as usize];
++            let r = diag_prod(h);
++            let v = decode(h, code0 % r);
++            code0 /= r;
++            out.push(v.iter().map(|x| x.to_string()).collect::<Vec<_>>().join(" "));
++        }
++        println!("A {}", out.join(" "));
++    }
++}
++
++/// REVIEW DUMP 2: for all useful q (same selection as the run), the projection of the allowed
++/// classes onto the comps listed in `lv` (ℓ, level), with the HNFs for levels 1..=level.
++pub fn review_dump2(qmax: u64, lprimes: &[u64], bmax: &[u32], lv: &[(u64, u32)], min_ratio: f64) {
++    let primes = primes_between(cfg().qmin_a, qmax);
++    let qds: Vec<QData> = primes.par_iter().filter_map(|&q| qdata(q, lprimes, bmax, 1usize << 22, min_ratio)).collect();
++    println!("N {}", qds.len());
++    for qd in &qds {
++        let sel: Vec<(usize, u32)> = qd.comps.iter().enumerate().filter_map(|(ci, c)| lv.iter().find(|x| x.0 == c.l).map(|x| (ci, x.1))).collect();
++        println!("Q {} {}", qd.q, sel.len());
++        if sel.is_empty() { continue; }
++        for &(ci, b) in &sel {
++            let c = &qd.comps[ci];
++            let mut s = format!("H {} {}", c.l, b);
++            for bb in 1..=b { for r in &c.hnf[bb as usize] { for x in r { s += &format!(" {}", x); } } }
++            println!("{}", s);
++        }
++        let mut set = FxHashSet::default();
++        for &code0 in &qd.codes {
++            let mut code0 = code0;
++            let mut out: Vec<i128> = vec![];
++            for (ci, c) in qd.comps.iter().enumerate() {
++                let h = &c.hnf[c.bmax as usize];
++                let r = diag_prod(h);
++                let v = decode(h, code0 % r);
++                code0 /= r;
++                if let Some(&(_, b)) = sel.iter().find(|x| x.0 == ci) {
++                    let mut vv = v;
++                    comp_code(&c.hnf[b as usize], &mut vv);
++                    out.extend_from_slice(&vv);
+                 }
+             }
++            set.insert(out);
+         }
+-        println!(
+-            "{}/{} {}/{} v={:?}: accepted by {} primes, rejected by {} {:?}, skipped {}, WRONG rejections (P̃ ∈ A_q) {}",
+-            pt.xn, pt.xd, pt.yn, pt.yd, pt.v, acc, rej.len(), &rej[..rej.len().min(8)], skip, wrong
+-        );
++        for t in &set { println!("A {}", t.iter().map(|x| x.to_string()).collect::<Vec<_>>().join(" ")); }
+     }
+ }
+--- a/src/common.rs	2026-12-01 12:32:02.063562619 +0100
++++ b/src/common.rs	2026-12-01 12:11:53.114745000 +0100
+@@ -213,3 +213,5 @@
+     (a as usize..n).filter(|&k| is[k]).map(|k| k as u64).filter(|q| !BAD.contains(q)).collect()
+ }
+ 
++#[allow(dead_code)]
++pub fn unused(_: &mut Rng) {}

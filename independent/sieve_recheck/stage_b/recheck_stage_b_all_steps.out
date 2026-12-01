@@ -1,0 +1,243 @@
+step   1 q=  823 m_log=652190 m_hcp=652190 OK  #H=11 (log 11, gain 11)  bad=0  [Lb:La]=11  lattice_match=1
+step   2 q= 1319 m_log=1741948 m_hcp=1741948 OK  #H=241 (log 241, gain 241)  bad=0  [Lb:La]=241  lattice_match=1
+step   3 q= 1723 m_log=2999304 m_hcp=2999304 OK  #H=541 (log 541, gain 541)  bad=0  [Lb:La]=541  lattice_match=1
+step   4 q= 1787 m_log=3214112 m_hcp=3214112 OK  #H=397 (log 397, gain 397)  bad=0  [Lb:La]=397  lattice_match=1
+step   5 q= 1801 m_log=3226344 m_hcp=3226344 OK  #H=11 (log 11, gain 11)  bad=0  [Lb:La]=11  lattice_match=1
+step   6 q= 2311 m_log=5387892 m_hcp=5387892 OK  #H=233 (log 233, gain 233)  bad=0  [Lb:La]=233  lattice_match=1
+step   7 q= 2729 m_log=7346958 m_hcp=7346958 OK  #H=223 (log 223, gain 223)  bad=0  [Lb:La]=223  lattice_match=1
+step   8 q= 3067 m_log=9219840 m_hcp=9219840 OK  #H=7 (log 7, gain 7)  bad=0  [Lb:La]=7  lattice_match=1
+step   9 q= 3217 m_log=10436400 m_hcp=10436400 OK  #H=223 (log 223, gain 223)  bad=0  [Lb:La]=223  lattice_match=1
+step  10 q= 3221 m_log=10424514 m_hcp=10424514 OK  #H=331 (log 331, gain 331)  bad=0  [Lb:La]=331  lattice_match=1
+step  11 q= 3449 m_log=12004294 m_hcp=12004294 OK  #H=283 (log 283, gain 283)  bad=0  [Lb:La]=283  lattice_match=1
+step  12 q= 3533 m_log=12299860 m_hcp=12299860 OK  #H=67 (log 67, gain 67)  bad=0  [Lb:La]=67  lattice_match=1
+step  13 q= 3617 m_log=13273598 m_hcp=13273598 OK  #H=227 (log 227, gain 227)  bad=0  [Lb:La]=227  lattice_match=1
+step  14 q= 3767 m_log=14132625 m_hcp=14132625 OK  #H=223 (log 223, gain 223)  bad=0  [Lb:La]=223  lattice_match=1
+step  15 q= 4139 m_log=17879488 m_hcp=17879488 OK  #H=233 (log 233, gain 233)  bad=0  [Lb:La]=233  lattice_match=1
+step  16 q= 4289 m_log=18532264 m_hcp=18532264 OK  #H=457 (log 457, gain 457)  bad=0  [Lb:La]=457  lattice_match=1
+step  17 q= 4297 m_log=18811424 m_hcp=18811424 OK  #H=419 (log 419, gain 419)  bad=0  [Lb:La]=419  lattice_match=1
+step  18 q= 4337 m_log=18343664 m_hcp=18343664 OK  #H=727 (log 727, gain 727)  bad=0  [Lb:La]=727  lattice_match=1
+step  19 q= 4373 m_log=19545681 m_hcp=19545681 OK  #H=29 (log 29, gain 29)  bad=0  [Lb:La]=29  lattice_match=1
+step  20 q= 4507 m_log=20810720 m_hcp=20810720 OK  #H=1093 (log 1093, gain 1093)  bad=0  [Lb:La]=1093  lattice_match=1
+step  21 q= 4547 m_log=20737548 m_hcp=20737548 OK  #H=607 (log 607, gain 607)  bad=0  [Lb:La]=607  lattice_match=1
+step  22 q= 4663 m_log=21463904 m_hcp=21463904 OK  #H=281 (log 281, gain 281)  bad=0  [Lb:La]=281  lattice_match=1
+step  23 q= 4793 m_log=23150864 m_hcp=23150864 OK  #H=661 (log 661, gain 661)  bad=0  [Lb:La]=661  lattice_match=1
+step  24 q= 4919 m_log=24188416 m_hcp=24188416 OK  #H=397 (log 397, gain 397)  bad=0  [Lb:La]=397  lattice_match=1
+step  25 q= 5501 m_log=29671872 m_hcp=29671872 OK  #H=73 (log 73, gain 73)  bad=0  [Lb:La]=73  lattice_match=1
+step  26 q= 5507 m_log=30335980 m_hcp=30335980 OK  #H=433 (log 433, gain 433)  bad=0  [Lb:La]=433  lattice_match=1
+step  27 q= 5521 m_log=30591232 m_hcp=30591232 OK  #H=397 (log 397, gain 397)  bad=0  [Lb:La]=397  lattice_match=1
+step  28 q= 5791 m_log=33619038 m_hcp=33619038 OK  #H=401 (log 401, gain 401)  bad=0  [Lb:La]=401  lattice_match=1
+step  29 q= 6029 m_log=35940820 m_hcp=35940820 OK  #H=239 (log 239, gain 239)  bad=0  [Lb:La]=239  lattice_match=1
+step  30 q= 6043 m_log=36479232 m_hcp=36479232 OK  #H=223 (log 223, gain 223)  bad=0  [Lb:La]=223  lattice_match=1
+step  31 q= 6073 m_log=36941450 m_hcp=36941450 OK  #H=353 (log 353, gain 353)  bad=0  [Lb:La]=353  lattice_match=1
+step  32 q= 6079 m_log=36454460 m_hcp=36454460 OK  #H=17 (log 17, gain 17)  bad=0  [Lb:La]=17  lattice_match=1
+step  33 q= 6659 m_log=43498800 m_hcp=43498800 OK  #H=281 (log 281, gain 281)  bad=0  [Lb:La]=281  lattice_match=1
+step  34 q= 7573 m_log=56461168 m_hcp=56461168 OK  #H=1699 (log 1699, gain 1699)  bad=0  [Lb:La]=1699  lattice_match=1
+step  35 q= 7741 m_log=59242887 m_hcp=59242887 OK  #H=1321 (log 1321, gain 1321)  bad=0  [Lb:La]=1321  lattice_match=1
+step  36 q= 7951 m_log=63691857 m_hcp=63691857 OK  #H=59 (log 59, gain 59)  bad=0  [Lb:La]=59  lattice_match=1
+step  37 q= 8093 m_log=64970092 m_hcp=64970092 OK  #H=863 (log 863, gain 863)  bad=0  [Lb:La]=863  lattice_match=1
+step  38 q= 8269 m_log=68207832 m_hcp=68207832 OK  #H=1367 (log 1367, gain 1367)  bad=0  [Lb:La]=1367  lattice_match=1
+step  39 q= 8527 m_log=71780328 m_hcp=71780328 OK  #H=383 (log 383, gain 383)  bad=0  [Lb:La]=383  lattice_match=1
+step  40 q= 8539 m_log=72813257 m_hcp=72813257 OK  #H=743 (log 743, gain 743)  bad=0  [Lb:La]=743  lattice_match=1
+step  41 q= 8563 m_log=73254104 m_hcp=73254104 OK  #H=1091 (log 1091, gain 1091)  bad=0  [Lb:La]=1091  lattice_match=1
+step  42 q= 8663 m_log=75180800 m_hcp=75180800 OK  #H=691 (log 691, gain 691)  bad=0  [Lb:La]=691  lattice_match=1
+step  43 q= 8707 m_log=76254880 m_hcp=76254880 OK  #H=601 (log 601, gain 601)  bad=0  [Lb:La]=601  lattice_match=1
+step  44 q= 8741 m_log=75877620 m_hcp=75877620 OK  #H=1069 (log 1069, gain 1069)  bad=0  [Lb:La]=1069  lattice_match=1
+step  45 q= 8861 m_log=78354122 m_hcp=78354122 OK  #H=173 (log 173, gain 173)  bad=0  [Lb:La]=173  lattice_match=1
+step  46 q= 8969 m_log=80806880 m_hcp=80806880 OK  #H=937 (log 937, gain 937)  bad=0  [Lb:La]=937  lattice_match=1
+step  47 q= 9013 m_log=81822600 m_hcp=81822600 OK  #H=347 (log 347, gain 347)  bad=0  [Lb:La]=347  lattice_match=1
+step  48 q= 9059 m_log=83901872 m_hcp=83901872 OK  #H=307 (log 307, gain 307)  bad=0  [Lb:La]=307  lattice_match=1
+step  49 q= 9323 m_log=87510696 m_hcp=87510696 OK  #H=2357 (log 2357, gain 2357)  bad=0  [Lb:La]=2357  lattice_match=1
+step  50 q= 9391 m_log=89268244 m_hcp=89268244 OK  #H=739 (log 739, gain 739)  bad=0  [Lb:La]=739  lattice_match=1
+step  51 q= 9433 m_log=88619286 m_hcp=88619286 OK  #H=971 (log 971, gain 971)  bad=0  [Lb:La]=971  lattice_match=1
+step  52 q= 9463 m_log=87648080 m_hcp=87648080 OK  #H=1187 (log 1187, gain 1187)  bad=0  [Lb:La]=1187  lattice_match=1
+step  53 q= 9511 m_log=88615780 m_hcp=88615780 OK  #H=211 (log 211, gain 211)  bad=0  [Lb:La]=211  lattice_match=1
+step  54 q= 9871 m_log=97761958 m_hcp=97761958 OK  #H=839 (log 839, gain 839)  bad=0  [Lb:La]=839  lattice_match=1
+step  55 q=10273 m_log=105823424 m_hcp=105823424 OK  #H=1187 (log 1187, gain 1187)  bad=0  [Lb:La]=1187  lattice_match=1
+step  56 q=10313 m_log=107741894 m_hcp=107741894 OK  #H=883 (log 883, gain 883)  bad=0  [Lb:La]=883  lattice_match=1
+step  57 q=10477 m_log=108218530 m_hcp=108218530 OK  #H=229 (log 229, gain 229)  bad=0  [Lb:La]=229  lattice_match=1
+step  58 q=10529 m_log=110290960 m_hcp=110290960 OK  #H=613 (log 613, gain 613)  bad=0  [Lb:La]=613  lattice_match=1
+step  59 q=10729 m_log=115874848 m_hcp=115874848 OK  #H=239 (log 239, gain 239)  bad=0  [Lb:La]=239  lattice_match=1
+step  60 q=10733 m_log=114963904 m_hcp=114963904 OK  #H=2237 (log 2237, gain 2237)  bad=0  [Lb:La]=2237  lattice_match=1
+step  61 q=10771 m_log=117708120 m_hcp=117708120 OK  #H=1493 (log 1493, gain 1493)  bad=0  [Lb:La]=1493  lattice_match=1
+step  62 q=10987 m_log=119939724 m_hcp=119939724 OK  #H=107 (log 107, gain 107)  bad=0  [Lb:La]=107  lattice_match=1
+step  63 q=11087 m_log=125391840 m_hcp=125391840 OK  #H=557 (log 557, gain 557)  bad=0  [Lb:La]=557  lattice_match=1
+step  64 q=11311 m_log=129920896 m_hcp=129920896 OK  #H=1747 (log 1747, gain 1747)  bad=0  [Lb:La]=1747  lattice_match=1
+step  65 q=11321 m_log=127073980 m_hcp=127073980 OK  #H=557 (log 557, gain 557)  bad=0  [Lb:La]=557  lattice_match=1
+step  66 q=11353 m_log=126942445 m_hcp=126942445 OK  #H=269 (log 269, gain 269)  bad=0  [Lb:La]=269  lattice_match=1
+step  67 q=11393 m_log=129370276 m_hcp=129370276 OK  #H=1489 (log 1489, gain 1489)  bad=0  [Lb:La]=1489  lattice_match=1
+step  68 q=11489 m_log=132217974 m_hcp=132217974 OK  #H=467 (log 467, gain 467)  bad=0  [Lb:La]=467  lattice_match=1
+step  69 q=11579 m_log=135933072 m_hcp=135933072 OK  #H=2549 (log 2549, gain 2549)  bad=0  [Lb:La]=2549  lattice_match=1
+step  70 q=11909 m_log=142678125 m_hcp=142678125 OK  #H=25 (log 25, gain 25)  bad=0  [Lb:La]=25  lattice_match=1
+step  71 q=12007 m_log=145135025 m_hcp=145135025 OK  #H=863 (log 863, gain 863)  bad=0  [Lb:La]=863  lattice_match=1
+step  72 q=12107 m_log=148000324 m_hcp=148000324 OK  #H=677 (log 677, gain 677)  bad=0  [Lb:La]=677  lattice_match=1
+step  73 q=12143 m_log=146262888 m_hcp=146262888 OK  #H=499 (log 499, gain 499)  bad=0  [Lb:La]=499  lattice_match=1
+step  74 q=12161 m_log=150840216 m_hcp=150840216 OK  #H=587 (log 587, gain 587)  bad=0  [Lb:La]=587  lattice_match=1
+step  75 q=12253 m_log=149052288 m_hcp=149052288 OK  #H=71 (log 71, gain 71)  bad=0  [Lb:La]=71  lattice_match=1
+step  76 q=12343 m_log=151217832 m_hcp=151217832 OK  #H=1301 (log 1301, gain 1301)  bad=0  [Lb:La]=1301  lattice_match=1
+step  77 q=12511 m_log=156638592 m_hcp=156638592 OK  #H=263 (log 263, gain 263)  bad=0  [Lb:La]=263  lattice_match=1
+step  78 q=12911 m_log=169078260 m_hcp=169078260 OK  #H=311 (log 311, gain 311)  bad=0  [Lb:La]=311  lattice_match=1
+step  79 q=13007 m_log=171950136 m_hcp=171950136 OK  #H=1019 (log 1019, gain 1019)  bad=0  [Lb:La]=1019  lattice_match=1
+step  80 q=13063 m_log=169585504 m_hcp=169585504 OK  #H=449 (log 449, gain 449)  bad=0  [Lb:La]=449  lattice_match=1
+step  81 q=13109 m_log=172211152 m_hcp=172211152 OK  #H=3323 (log 3323, gain 3323)  bad=0  [Lb:La]=3323  lattice_match=1
+step  82 q=13163 m_log=173257744 m_hcp=173257744 OK  #H=733 (log 733, gain 733)  bad=0  [Lb:La]=733  lattice_match=1
+step  83 q=13249 m_log=176561760 m_hcp=176561760 OK  #H=4133 (log 4133, gain 4133)  bad=0  [Lb:La]=4133  lattice_match=1
+step  84 q=13469 m_log=179393724 m_hcp=179393724 OK  #H=491 (log 491, gain 491)  bad=0  [Lb:La]=491  lattice_match=1
+step  85 q=13687 m_log=186127168 m_hcp=186127168 OK  #H=947 (log 947, gain 947)  bad=0  [Lb:La]=947  lattice_match=1
+step  86 q=14033 m_log=195042400 m_hcp=195042400 OK  #H=1201 (log 1201, gain 1201)  bad=0  [Lb:La]=1201  lattice_match=1
+step  87 q=14143 m_log=200066306 m_hcp=200066306 OK  #H=1619 (log 1619, gain 1619)  bad=0  [Lb:La]=1619  lattice_match=1
+step  88 q=14551 m_log=210143136 m_hcp=210143136 OK  #H=1747 (log 1747, gain 1747)  bad=0  [Lb:La]=1747  lattice_match=1
+step  89 q=14731 m_log=216996160 m_hcp=216996160 OK  #H=353 (log 353, gain 353)  bad=0  [Lb:La]=353  lattice_match=1
+step  90 q=14779 m_log=216943686 m_hcp=216943686 OK  #H=2207 (log 2207, gain 2207)  bad=0  [Lb:La]=2207  lattice_match=1
+step  91 q=14821 m_log=217238364 m_hcp=217238364 OK  #H=241 (log 241, gain 241)  bad=0  [Lb:La]=241  lattice_match=1
+step  92 q=14929 m_log=222196025 m_hcp=222196025 OK  #H=1489 (log 1489, gain 1489)  bad=0  [Lb:La]=1489  lattice_match=1
+step  93 q=15073 m_log=224596224 m_hcp=224596224 OK  #H=2267 (log 2267, gain 2267)  bad=0  [Lb:La]=2267  lattice_match=1
+step  94 q=15493 m_log=245984640 m_hcp=245984640 OK  #H=613 (log 613, gain 613)  bad=0  [Lb:La]=613  lattice_match=1
+step  95 q=15773 m_log=248783232 m_hcp=248783232 OK  #H=4729 (log 4729, gain 4729)  bad=0  [Lb:La]=4729  lattice_match=1
+step  96 q=15797 m_log=252678172 m_hcp=252678172 OK  #H=5209 (log 5209, gain 5209)  bad=0  [Lb:La]=5209  lattice_match=1
+step  97 q=15913 m_log=254666120 m_hcp=254666120 OK  #H=857 (log 857, gain 857)  bad=0  [Lb:La]=857  lattice_match=1
+step  98 q=16193 m_log=262933651 m_hcp=262933651 OK  #H=241 (log 241, gain 241)  bad=0  [Lb:La]=241  lattice_match=1
+step  99 q=16223 m_log=265553430 m_hcp=265553430 OK  #H=281 (log 281, gain 281)  bad=0  [Lb:La]=281  lattice_match=1
+step 100 q=16231 m_log=265352000 m_hcp=265352000 OK  #H=809 (log 809, gain 809)  bad=0  [Lb:La]=809  lattice_match=1
+step 101 q=16273 m_log=264768792 m_hcp=264768792 OK  #H=811 (log 811, gain 811)  bad=0  [Lb:La]=811  lattice_match=1
+step 102 q=16529 m_log=273547380 m_hcp=273547380 OK  #H=409 (log 409, gain 409)  bad=0  [Lb:La]=409  lattice_match=1
+step 103 q=16631 m_log=275088492 m_hcp=275088492 OK  #H=409 (log 409, gain 409)  bad=0  [Lb:La]=409  lattice_match=1
+step 104 q=16829 m_log=282548640 m_hcp=282548640 OK  #H=907 (log 907, gain 907)  bad=0  [Lb:La]=907  lattice_match=1
+step 105 q=17203 m_log=294304545 m_hcp=294304545 OK  #H=1867 (log 1867, gain 1867)  bad=0  [Lb:La]=1867  lattice_match=1
+step 106 q=17491 m_log=304894420 m_hcp=304894420 OK  #H=1663 (log 1663, gain 1663)  bad=0  [Lb:La]=1663  lattice_match=1
+step 107 q=17627 m_log=313829960 m_hcp=313829960 OK  #H=827 (log 827, gain 827)  bad=0  [Lb:La]=827  lattice_match=1
+step 108 q=17681 m_log=313808544 m_hcp=313808544 OK  #H=601 (log 601, gain 601)  bad=0  [Lb:La]=601  lattice_match=1
+step 109 q=17747 m_log=316582336 m_hcp=316582336 OK  #H=643 (log 643, gain 643)  bad=0  [Lb:La]=643  lattice_match=1
+step 110 q=18013 m_log=322028352 m_hcp=322028352 OK  #H=1187 (log 1187, gain 1187)  bad=0  [Lb:La]=1187  lattice_match=1
+step 111 q=18457 m_log=336081908 m_hcp=336081908 OK  #H=461 (log 461, gain 461)  bad=0  [Lb:La]=461  lattice_match=1
+step 112 q=18919 m_log=354328128 m_hcp=354328128 OK  #H=2663 (log 2663, gain 2663)  bad=0  [Lb:La]=2663  lattice_match=1
+step 113 q=18947 m_log=357729400 m_hcp=357729400 OK  #H=211 (log 211, gain 211)  bad=0  [Lb:La]=211  lattice_match=1
+step 114 q=19597 m_log=389614320 m_hcp=389614320 OK  #H=2957 (log 2957, gain 2957)  bad=0  [Lb:La]=2957  lattice_match=1
+step 115 q=19777 m_log=389159040 m_hcp=389159040 OK  #H=1291 (log 1291, gain 1291)  bad=0  [Lb:La]=1291  lattice_match=1
+step 116 q=20089 m_log=400895000 m_hcp=400895000 OK  #H=5 (log 5, gain 5)  bad=0  [Lb:La]=5  lattice_match=1
+step 117 q=20327 m_log=414207475 m_hcp=414207475 OK  #H=439 (log 439, gain 439)  bad=0  [Lb:La]=439  lattice_match=1
+step 118 q=20443 m_log=420135430 m_hcp=420135430 OK  #H=3719 (log 3719, gain 3719)  bad=0  [Lb:La]=3719  lattice_match=1
+step 119 q=20483 m_log=418639928 m_hcp=418639928 OK  #H=787 (log 787, gain 787)  bad=0  [Lb:La]=787  lattice_match=1
+step 120 q=20857 m_log=436645566 m_hcp=436645566 OK  #H=821 (log 821, gain 821)  bad=0  [Lb:La]=821  lattice_match=1
+step 121 q=20897 m_log=431427288 m_hcp=431427288 OK  #H=3943 (log 3943, gain 3943)  bad=0  [Lb:La]=3943  lattice_match=1
+step 122 q=20981 m_log=441120758 m_hcp=441120758 OK  #H=461 (log 461, gain 461)  bad=0  [Lb:La]=461  lattice_match=1
+step 123 q=20983 m_log=439308792 m_hcp=439308792 OK  #H=1549 (log 1549, gain 1549)  bad=0  [Lb:La]=1549  lattice_match=1
+step 124 q=21001 m_log=439623180 m_hcp=439623180 OK  #H=419 (log 419, gain 419)  bad=0  [Lb:La]=419  lattice_match=1
+step 125 q=21227 m_log=456027728 m_hcp=456027728 OK  #H=761 (log 761, gain 761)  bad=0  [Lb:La]=761  lattice_match=1
+step 126 q=21247 m_log=455408492 m_hcp=455408492 OK  #H=1319 (log 1319, gain 1319)  bad=0  [Lb:La]=1319  lattice_match=1
+step 127 q=21347 m_log=458140692 m_hcp=458140692 OK  #H=1223 (log 1223, gain 1223)  bad=0  [Lb:La]=1223  lattice_match=1
+step 128 q=21481 m_log=464441120 m_hcp=464441120 OK  #H=383 (log 383, gain 383)  bad=0  [Lb:La]=383  lattice_match=1
+step 129 q=21517 m_log=461997360 m_hcp=461997360 OK  #H=5303 (log 5303, gain 5303)  bad=0  [Lb:La]=5303  lattice_match=1
+step 130 q=21559 m_log=460803792 m_hcp=460803792 OK  #H=1301 (log 1301, gain 1301)  bad=0  [Lb:La]=1301  lattice_match=1
+step 131 q=21599 m_log=467814915 m_hcp=467814915 OK  #H=467 (log 467, gain 467)  bad=0  [Lb:La]=467  lattice_match=1
+step 132 q=22391 m_log=496603128 m_hcp=496603128 OK  #H=577 (log 577, gain 577)  bad=0  [Lb:La]=577  lattice_match=1
+step 133 q=22441 m_log=507422669 m_hcp=507422669 OK  #H=331 (log 331, gain 331)  bad=0  [Lb:La]=331  lattice_match=1
+step 134 q=22469 m_log=506974188 m_hcp=506974188 OK  #H=1973 (log 1973, gain 1973)  bad=0  [Lb:La]=1973  lattice_match=1
+step 135 q=22699 m_log=515960116 m_hcp=515960116 OK  #H=4931 (log 4931, gain 4931)  bad=0  [Lb:La]=4931  lattice_match=1
+step 136 q=22721 m_log=522008064 m_hcp=522008064 OK  #H=307 (log 307, gain 307)  bad=0  [Lb:La]=307  lattice_match=1
+step 137 q=22807 m_log=526482360 m_hcp=526482360 OK  #H=7349 (log 7349, gain 7349)  bad=0  [Lb:La]=7349  lattice_match=1
+step 138 q=22901 m_log=520596090 m_hcp=520596090 OK  #H=1217 (log 1217, gain 1217)  bad=0  [Lb:La]=1217  lattice_match=1
+step 139 q=23063 m_log=527503872 m_hcp=527503872 OK  #H=691 (log 691, gain 691)  bad=0  [Lb:La]=691  lattice_match=1
+step 140 q=23099 m_log=532671884 m_hcp=532671884 OK  #H=887 (log 887, gain 887)  bad=0  [Lb:La]=887  lattice_match=1
+step 141 q=23333 m_log=540552825 m_hcp=540552825 OK  #H=17 (log 17, gain 17)  bad=0  [Lb:La]=17  lattice_match=1
+step 142 q=23827 m_log=564759268 m_hcp=564759268 OK  #H=1877 (log 1877, gain 1877)  bad=0  [Lb:La]=1877  lattice_match=1
+step 143 q=23873 m_log=573988680 m_hcp=573988680 OK  #H=613 (log 613, gain 613)  bad=0  [Lb:La]=613  lattice_match=1
+step 144 q=24077 m_log=580243188 m_hcp=580243188 OK  #H=499 (log 499, gain 499)  bad=0  [Lb:La]=499  lattice_match=1
+step 145 q=24083 m_log=583223328 m_hcp=583223328 OK  #H=3261 (log 3261, gain 3261)  bad=0  [Lb:La]=3261  lattice_match=1
+step 146 q=24109 m_log=587618756 m_hcp=587618756 OK  #H=397 (log 397, gain 397)  bad=0  [Lb:La]=397  lattice_match=1
+step 147 q=24151 m_log=589982464 m_hcp=589982464 OK  #H=313 (log 313, gain 313)  bad=0  [Lb:La]=313  lattice_match=1
+step 148 q=24473 m_log=601477402 m_hcp=601477402 OK  #H=751 (log 751, gain 751)  bad=0  [Lb:La]=751  lattice_match=1
+step 149 q=24509 m_log=599440600 m_hcp=599440600 OK  #H=53 (log 53, gain 53)  bad=0  [Lb:La]=53  lattice_match=1
+step 150 q=24677 m_log=603593568 m_hcp=603593568 OK  #H=1091 (log 1091, gain 1091)  bad=0  [Lb:La]=1091  lattice_match=1
+step 151 q=24799 m_log=616792619 m_hcp=616792619 OK  #H=1009 (log 1009, gain 1009)  bad=0  [Lb:La]=1009  lattice_match=1
+step 152 q=24841 m_log=625417140 m_hcp=625417140 OK  #H=1597 (log 1597, gain 1597)  bad=0  [Lb:La]=1597  lattice_match=1
+step 153 q=24971 m_log=624689352 m_hcp=624689352 OK  #H=241 (log 241, gain 241)  bad=0  [Lb:La]=241  lattice_match=1
+step 154 q=25163 m_log=639303000 m_hcp=639303000 OK  #H=4349 (log 4349, gain 4349)  bad=0  [Lb:La]=4349  lattice_match=1
+step 155 q=25309 m_log=640320624 m_hcp=640320624 OK  #H=751 (log 751, gain 751)  bad=0  [Lb:La]=751  lattice_match=1
+step 156 q=25343 m_log=636739488 m_hcp=636739488 OK  #H=563 (log 563, gain 563)  bad=0  [Lb:La]=563  lattice_match=1
+step 157 q=25373 m_log=643164480 m_hcp=643164480 OK  #H=523 (log 523, gain 523)  bad=0  [Lb:La]=523  lattice_match=1
+step 158 q=25679 m_log=663995451 m_hcp=663995451 OK  #H=1097 (log 1097, gain 1097)  bad=0  [Lb:La]=1097  lattice_match=1
+step 159 q=25931 m_log=680434776 m_hcp=680434776 OK  #H=1213 (log 1213, gain 1213)  bad=0  [Lb:La]=1213  lattice_match=1
+step 160 q=26099 m_log=673959616 m_hcp=673959616 OK  #H=389 (log 389, gain 389)  bad=0  [Lb:La]=389  lattice_match=1
+step 161 q=26107 m_log=684555675 m_hcp=684555675 OK  #H=1289 (log 1289, gain 1289)  bad=0  [Lb:La]=1289  lattice_match=1
+step 162 q=26171 m_log=688725696 m_hcp=688725696 OK  #H=1447 (log 1447, gain 1447)  bad=0  [Lb:La]=1447  lattice_match=1
+step 163 q=26591 m_log=707838318 m_hcp=707838318 OK  #H=8573 (log 8573, gain 8573)  bad=0  [Lb:La]=8573  lattice_match=1
+step 164 q=26597 m_log=709034320 m_hcp=709034320 OK  #H=1913 (log 1913, gain 1913)  bad=0  [Lb:La]=1913  lattice_match=1
+step 165 q=26711 m_log=712657292 m_hcp=712657292 OK  #H=383 (log 383, gain 383)  bad=0  [Lb:La]=383  lattice_match=1
+step 166 q=26723 m_log=714665484 m_hcp=714665484 OK  #H=3371 (log 3371, gain 3371)  bad=0  [Lb:La]=3371  lattice_match=1
+step 167 q=26891 m_log=724139514 m_hcp=724139514 OK  #H=659 (log 659, gain 659)  bad=0  [Lb:La]=659  lattice_match=1
+step 168 q=26903 m_log=726425640 m_hcp=726425640 OK  #H=4093 (log 4093, gain 4093)  bad=0  [Lb:La]=4093  lattice_match=1
+step 169 q=27043 m_log=733342064 m_hcp=733342064 OK  #H=2531 (log 2531, gain 2531)  bad=0  [Lb:La]=2531  lattice_match=1
+step 170 q=27449 m_log=756066256 m_hcp=756066256 OK  #H=709 (log 709, gain 709)  bad=0  [Lb:La]=709  lattice_match=1
+step 171 q=27457 m_log=747767950 m_hcp=747767950 OK  #H=1663 (log 1663, gain 1663)  bad=0  [Lb:La]=1663  lattice_match=1
+step 172 q=27947 m_log=781193256 m_hcp=781193256 OK  #H=1301 (log 1301, gain 1301)  bad=0  [Lb:La]=1301  lattice_match=1
+step 173 q=28277 m_log=799566105 m_hcp=799566105 OK  #H=4561 (log 4561, gain 4561)  bad=0  [Lb:La]=4561  lattice_match=1
+step 174 q=28309 m_log=799395740 m_hcp=799395740 OK  #H=313 (log 313, gain 313)  bad=0  [Lb:La]=313  lattice_match=1
+step 175 q=28703 m_log=819756652 m_hcp=819756652 OK  #H=9491 (log 9491, gain 9491)  bad=0  [Lb:La]=9491  lattice_match=1
+step 176 q=28729 m_log=814686376 m_hcp=814686376 OK  #H=709 (log 709, gain 709)  bad=0  [Lb:La]=709  lattice_match=1
+step 177 q=28759 m_log=826769403 m_hcp=826769403 OK  #H=4201 (log 4201, gain 4201)  bad=0  [Lb:La]=4201  lattice_match=1
+step 178 q=28837 m_log=832611546 m_hcp=832611546 OK  #H=2309 (log 2309, gain 2309)  bad=0  [Lb:La]=2309  lattice_match=1
+step 179 q=28921 m_log=835257600 m_hcp=835257600 OK  #H=853 (log 853, gain 853)  bad=0  [Lb:La]=853  lattice_match=1
+step 180 q=29023 m_log=838306944 m_hcp=838306944 OK  #H=1091 (log 1091, gain 1091)  bad=0  [Lb:La]=1091  lattice_match=1
+step 181 q=29179 m_log=849588264 m_hcp=849588264 OK  #H=2973 (log 2973, gain 2973)  bad=0  [Lb:La]=2973  lattice_match=1
+step 182 q=29243 m_log=848627280 m_hcp=848627280 OK  #H=757 (log 757, gain 757)  bad=0  [Lb:La]=757  lattice_match=1
+step 183 q=29389 m_log=872837732 m_hcp=872837732 OK  #H=331 (log 331, gain 331)  bad=0  [Lb:La]=331  lattice_match=1
+step 184 q=29753 m_log=885764124 m_hcp=885764124 OK  #H=1039 (log 1039, gain 1039)  bad=0  [Lb:La]=1039  lattice_match=1
+step 185 q=29851 m_log=881074596 m_hcp=881074596 OK  #H=8179 (log 8179, gain 8179)  bad=0  [Lb:La]=8179  lattice_match=1
+step 186 q=30029 m_log=899156775 m_hcp=899156775 OK  #H=1051 (log 1051, gain 1051)  bad=0  [Lb:La]=1051  lattice_match=1
+step 187 q=30091 m_log=905266320 m_hcp=905266320 OK  #H=1093 (log 1093, gain 1093)  bad=0  [Lb:La]=1093  lattice_match=1
+step 188 q=30119 m_log=907403952 m_hcp=907403952 OK  #H=503 (log 503, gain 503)  bad=0  [Lb:La]=503  lattice_match=1
+step 189 q=30169 m_log=915161340 m_hcp=915161340 OK  #H=4957 (log 4957, gain 4957)  bad=0  [Lb:La]=4957  lattice_match=1
+step 190 q=30557 m_log=933434208 m_hcp=933434208 OK  #H=491 (log 491, gain 491)  bad=0  [Lb:La]=491  lattice_match=1
+step 191 q=30661 m_log=944249411 m_hcp=944249411 OK  #H=9931 (log 9931, gain 9931)  bad=0  [Lb:La]=9931  lattice_match=1
+step 192 q=30689 m_log=947236680 m_hcp=947236680 OK  #H=523 (log 523, gain 523)  bad=0  [Lb:La]=523  lattice_match=1
+step 193 q=30859 m_log=957798576 m_hcp=957798576 OK  #H=421 (log 421, gain 421)  bad=0  [Lb:La]=421  lattice_match=1
+step 194 q=31039 m_log=964901376 m_hcp=964901376 OK  #H=313 (log 313, gain 313)  bad=0  [Lb:La]=313  lattice_match=1
+step 195 q=31051 m_log=959729330 m_hcp=959729330 OK  #H=233 (log 233, gain 233)  bad=0  [Lb:La]=233  lattice_match=1
+step 196 q=31121 m_log=971517510 m_hcp=971517510 OK  #H=1231 (log 1231, gain 1231)  bad=0  [Lb:La]=1231  lattice_match=1
+step 197 q=31139 m_log=967744504 m_hcp=967744504 OK  #H=571 (log 571, gain 571)  bad=0  [Lb:La]=571  lattice_match=1
+step 198 q=31177 m_log=964146344 m_hcp=964146344 OK  #H=1217 (log 1217, gain 1217)  bad=0  [Lb:La]=1217  lattice_match=1
+step 199 q=31271 m_log=984283041 m_hcp=984283041 OK  #H=647 (log 647, gain 647)  bad=0  [Lb:La]=647  lattice_match=1
+step 200 q=31327 m_log=985547936 m_hcp=985547936 OK  #H=983 (log 983, gain 983)  bad=0  [Lb:La]=983  lattice_match=1
+step 201 q=31541 m_log=997434846 m_hcp=997434846 OK  #H=311 (log 311, gain 311)  bad=0  [Lb:La]=311  lattice_match=1
+step 202 q=31547 m_log=995731425 m_hcp=995731425 OK  #H=7243 (log 7243, gain 7243)  bad=0  [Lb:La]=7243  lattice_match=1
+step 203 q=31721 m_log=1005805948 m_hcp=1005805948 OK  #H=911 (log 911, gain 911)  bad=0  [Lb:La]=911  lattice_match=1
+step 204 q=31741 m_log=1014004952 m_hcp=1014004952 OK  #H=523 (log 523, gain 523)  bad=0  [Lb:La]=523  lattice_match=1
+step 205 q=31981 m_log=1027154880 m_hcp=1027154880 OK  #H=4297 (log 4297, gain 4297)  bad=0  [Lb:La]=4297  lattice_match=1
+step 206 q=32029 m_log=1028945904 m_hcp=1028945904 OK  #H=2417 (log 2417, gain 2417)  bad=0  [Lb:La]=2417  lattice_match=1
+step 207 q=32119 m_log=1033510080 m_hcp=1033510080 OK  #H=257 (log 257, gain 257)  bad=0  [Lb:La]=257  lattice_match=1
+step 208 q=32141 m_log=1035870976 m_hcp=1035870976 OK  #H=251 (log 251, gain 251)  bad=0  [Lb:La]=251  lattice_match=1
+step 209 q=32603 m_log=1067198215 m_hcp=1067198215 OK  #H=883 (log 883, gain 883)  bad=0  [Lb:La]=883  lattice_match=1
+step 210 q=32633 m_log=1054996712 m_hcp=1054996712 OK  #H=547 (log 547, gain 547)  bad=0  [Lb:La]=547  lattice_match=1
+step 211 q=32771 m_log=1075899072 m_hcp=1075899072 OK  #H=971 (log 971, gain 971)  bad=0  [Lb:La]=971  lattice_match=1
+step 212 q=32843 m_log=1074256224 m_hcp=1074256224 OK  #H=1811 (log 1811, gain 1811)  bad=0  [Lb:La]=1811  lattice_match=1
+step 213 q=33149 m_log=1099685340 m_hcp=1099685340 OK  #H=8867 (log 8867, gain 8867)  bad=0  [Lb:La]=8867  lattice_match=1
+step 214 q=33181 m_log=1105631252 m_hcp=1105631252 OK  #H=10607 (log 10607, gain 10607)  bad=0  [Lb:La]=10607  lattice_match=1
+step 215 q=33311 m_log=1117757956 m_hcp=1117757956 OK  #H=23 (log 23, gain 23)  bad=0  [Lb:La]=23  lattice_match=1
+step 216 q=33427 m_log=1119021582 m_hcp=1119021582 OK  #H=761 (log 761, gain 761)  bad=0  [Lb:La]=761  lattice_match=1
+step 217 q=33529 m_log=1126011327 m_hcp=1126011327 OK  #H=509 (log 509, gain 509)  bad=0  [Lb:La]=509  lattice_match=1
+step 218 q=33617 m_log=1129100528 m_hcp=1129100528 OK  #H=2707 (log 2707, gain 2707)  bad=0  [Lb:La]=2707  lattice_match=1
+step 219 q=33629 m_log=1141474152 m_hcp=1141474152 OK  #H=3329 (log 3329, gain 3329)  bad=0  [Lb:La]=3329  lattice_match=1
+step 220 q=33871 m_log=1148814465 m_hcp=1148814465 OK  #H=337 (log 337, gain 337)  bad=0  [Lb:La]=337  lattice_match=1
+step 221 q=33941 m_log=1149925336 m_hcp=1149925336 OK  #H=3199 (log 3199, gain 3199)  bad=0  [Lb:La]=3199  lattice_match=1
+step 222 q=34367 m_log=1179078630 m_hcp=1179078630 OK  #H=1511 (log 1511, gain 1511)  bad=0  [Lb:La]=1511  lattice_match=1
+step 223 q=34369 m_log=1185255936 m_hcp=1185255936 OK  #H=1033 (log 1033, gain 1033)  bad=0  [Lb:La]=1033  lattice_match=1
+step 224 q=34687 m_log=1202860900 m_hcp=1202860900 OK  #H=6301 (log 6301, gain 6301)  bad=0  [Lb:La]=6301  lattice_match=1
+step 225 q=34729 m_log=1212850860 m_hcp=1212850860 OK  #H=9311 (log 9311, gain 9311)  bad=0  [Lb:La]=9311  lattice_match=1
+step 226 q=35027 m_log=1212759368 m_hcp=1212759368 OK  #H=4679 (log 4679, gain 4679)  bad=0  [Lb:La]=4679  lattice_match=1
+step 227 q=35081 m_log=1229742150 m_hcp=1229742150 OK  #H=3917 (log 3917, gain 3917)  bad=0  [Lb:La]=3917  lattice_match=1
+step 228 q=35111 m_log=1242380888 m_hcp=1242380888 OK  #H=151 (log 151, gain 151)  bad=0  [Lb:La]=151  lattice_match=1
+step 229 q=35809 m_log=1282744512 m_hcp=1282744512 OK  #H=11783 (log 11783, gain 11783)  bad=0  [Lb:La]=11783  lattice_match=1
+step 230 q=36151 m_log=1305568255 m_hcp=1305568255 OK  #H=2287 (log 2287, gain 2287)  bad=0  [Lb:La]=2287  lattice_match=1
+step 231 q=36191 m_log=1308313600 m_hcp=1308313600 OK  #H=8 (log 8, gain 8)  bad=0  [Lb:La]=8  lattice_match=1
+step 232 q=36241 m_log=1308208968 m_hcp=1308208968 OK  #H=467 (log 467, gain 467)  bad=0  [Lb:La]=467  lattice_match=1
+step 233 q=36523 m_log=1320319512 m_hcp=1320319512 OK  #H=7127 (log 7127, gain 7127)  bad=0  [Lb:La]=7127  lattice_match=1
+step 234 q=36551 m_log=1342538575 m_hcp=1342538575 OK  #H=2029 (log 2029, gain 2029)  bad=0  [Lb:La]=2029  lattice_match=1
+step 235 q=36691 m_log=1344006224 m_hcp=1344006224 OK  #H=967 (log 967, gain 967)  bad=0  [Lb:La]=967  lattice_match=1
+step 236 q=36809 m_log=1357777078 m_hcp=1357777078 OK  #H=1229 (log 1229, gain 1229)  bad=0  [Lb:La]=1229  lattice_match=1
+step 237 q=37021 m_log=1363946688 m_hcp=1363946688 OK  #H=547 (log 547, gain 547)  bad=0  [Lb:La]=547  lattice_match=1
+step 238 q=37363 m_log=1386281952 m_hcp=1386281952 OK  #H=853 (log 853, gain 853)  bad=0  [Lb:La]=853  lattice_match=1
+step 239 q=37397 m_log=1407179095 m_hcp=1407179095 OK  #H=3251 (log 3251, gain 3251)  bad=0  [Lb:La]=3251  lattice_match=1
+step 240 q=37747 m_log=1431949950 m_hcp=1431949950 OK  #H=5059 (log 5059, gain 5059)  bad=0  [Lb:La]=5059  lattice_match=1
+step 241 q=37811 m_log=1430476184 m_hcp=1430476184 OK  #H=239 (log 239, gain 239)  bad=0  [Lb:La]=239  lattice_match=1
+step 242 q=37813 m_log=1426462632 m_hcp=1426462632 OK  #H=283 (log 283, gain 283)  bad=0  [Lb:La]=283  lattice_match=1
+step 243 q=38183 m_log=1458569280 m_hcp=1458569280 OK  #H=307 (log 307, gain 307)  bad=0  [Lb:La]=307  lattice_match=1

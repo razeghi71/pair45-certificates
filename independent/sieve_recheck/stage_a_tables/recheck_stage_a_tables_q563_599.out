@@ -1,0 +1,12 @@
+q=563 #J=307320 =[2, 3; 3, 1; 5, 1; 13, 1; 197, 1]  comps (l,b,#G_l): [[2, 30, 8], [3, 19, 3], [5, 13, 5], [13, 8, 13], [197, 4, 197]]
+   |A_q| mine=260 rust=260 ; dropped (P not in G) 0 ; #allowed classes mine=260 rust=260 ; lattices equal=1 ; sets equal=1
+   all 12 W residues accepted: 1
+   l=2: Z^4/(Lambda+l^b) has 8 classes, projection of allowed set: 8 classes
+   l=3: Z^4/(Lambda+l^b) has 3 classes, projection of allowed set: 3 classes
+   l=5: Z^4/(Lambda+l^b) has 5 classes, projection of allowed set: 5 classes
+q=599 #J=393624 =[2, 3; 3, 2; 7, 1; 11, 1; 71, 1]  comps (l,b,#G_l): [[2, 30, 4], [3, 19, 9], [7, 11, 7], [11, 8, 11], [71, 5, 71]]
+   |A_q| mine=314 rust=314 ; dropped (P not in G) 158 ; #allowed classes mine=156 rust=156 ; lattices equal=1 ; sets equal=1
+   all 12 W residues accepted: 1
+   l=2: Z^4/(Lambda+l^b) has 4 classes, projection of allowed set: 4 classes
+   l=3: Z^4/(Lambda+l^b) has 9 classes, projection of allowed set: 9 classes
+   l=7: Z^4/(Lambda+l^b) has 7 classes, projection of allowed set: 7 classes

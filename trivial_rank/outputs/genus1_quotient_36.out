@@ -1,0 +1,6 @@
+// Output of genus1_quotient_36.m: Magma V2.29-10, online calculator, 2026-12-01.
+genus 1
+D(3,6)/t: E = [ 0, 0, 0, -1575, 52650 ], cond 14621400, tors []
+   rank<Z> = 4, rank<all trivial> = 4, MW rank bounds 4 4
+
+

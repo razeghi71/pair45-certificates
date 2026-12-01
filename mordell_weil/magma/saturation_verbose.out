@@ -1,0 +1,29 @@
+// Output of saturation_verbose.m: Magma V2.29-10, online calculator, 2026-12-01.
+
+------------------------------------------------------------------------
+Mordell-Weil group of the Jacobian of
+Hyperelliptic Curve defined by y^2 = x^5 - 125*x^3 + 2500*x + 15625 over
+Rational Field
+------------------------------------------------------------------------
+
+The torsion subgroup is trivial.
+Computing rank bound...
+Upper bound for the rank: 4
+
+Found 18 points from points on the curve,
+ generating a subgroup of rank 4
+
+ ==> rank is 4 <==
+
+Height difference bound is 5.8231.
+The MW lattice has (squared) covering radius <= 0.50727.
+Search for points up to height 561 to saturate...
+Found 331 points.
+
+The group we found is Z^4.
+
+This could be shown to be the full Mordell-Weil group.
+
+Abelian Group isomorphic to Z + Z + Z + Z
+Defined on 4 generators (free)
+true true

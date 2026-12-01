@@ -1,0 +1,4 @@
+p=7: factor degrees [5], dim J(F_p)[2]=0, rank of x-T images = 0
+p=11: factor degrees [1, 4], dim J(F_p)[2]=1, rank of x-T images = 1
+p=13: factor degrees [1, 4], dim J(F_p)[2]=1, rank of x-T images = 1
+p=7703: factor degrees [1, 1, 1, 1, 1], dim J(F_p)[2]=4, rank of x-T images = 4

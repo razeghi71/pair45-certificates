@@ -1,0 +1,84 @@
+# control=c3 sqd=-15 #W=1 #probes=0 start16=true
+# stage A: 3241 primes q <= 30000, B primes [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47] exps [6, 4, 3, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+# qdata: 159 useful primes, 635064 classes stored, t=16.1s
+  choose l=2 (est. log10 growth 0.73)
+  lift l=2 to 2: 4 tests, sum log10(1/sel)=0.48, 4log10(l)=1.20
+B: l=2 log10B=0.60 #S=83 #Wmod=1 allW=true t=16.1s exps=[2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  choose l=3 (est. log10 growth 0.66)
+  lift l=3 to 1: 8 tests, sum log10(1/sel)=1.72, 4log10(l)=1.91
+B: l=3 log10B=1.08 #S=332 #Wmod=1 allW=true t=16.2s exps=[2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  choose l=3 (est. log10 growth 0.04)
+  lift l=3 to 2: 11 tests, sum log10(1/sel)=2.90, 4log10(l)=1.91
+B: l=3 log10B=1.56 #S=506 #Wmod=1 allW=true t=16.2s exps=[2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  choose l=5 (est. log10 growth 0.15)
+  lift l=5 to 1: 14 tests, sum log10(1/sel)=4.14, 4log10(l)=2.80
+B: l=5 log10B=2.26 #S=668 #Wmod=1 allW=true t=16.2s exps=[2, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  choose l=7 (est. log10 growth -1.71)
+  lift l=7 to 1: 25 tests, sum log10(1/sel)=5.37, 4log10(l)=3.38
+B: l=7 log10B=3.10 #S=28 #Wmod=1 allW=true t=16.2s exps=[2, 2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  choose l=13 (est. log10 growth -3.01)
+  lift l=13 to 1: 21 tests, sum log10(1/sel)=8.37, 4log10(l)=4.46
+B: l=13 log10B=4.21 #S=2 #Wmod=1 allW=true t=16.3s exps=[2, 2, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  choose l=11 (est. log10 growth -4.42)
+  lift l=11 to 1: 25 tests, sum log10(1/sel)=9.79, 4log10(l)=4.17
+B: l=11 log10B=5.26 #S=1 #Wmod=1 allW=true t=16.3s exps=[2, 2, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  choose l=47 (est. log10 growth -8.74)
+  lift l=47 to 1: 16 tests, sum log10(1/sel)=17.41, 4log10(l)=6.69
+B: l=47 log10B=6.93 #S=1 #Wmod=1 allW=true t=16.5s exps=[2, 2, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1]
+  choose l=41 (est. log10 growth -6.61)
+  lift l=41 to 1: 19 tests, sum log10(1/sel)=16.27, 4log10(l)=6.45
+B: l=41 log10B=8.54 #S=1 #Wmod=1 allW=true t=16.6s exps=[2, 2, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1]
+  choose l=37 (est. log10 growth -8.58)
+  lift l=37 to 1: 22 tests, sum log10(1/sel)=16.66, 4log10(l)=6.27
+B: l=37 log10B=10.11 #S=1 #Wmod=1 allW=true t=16.7s exps=[2, 2, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 1]
+  choose l=2 (est. log10 growth -8.67)
+  lift l=2 to 3: 52 tests, sum log10(1/sel)=32.50, 4log10(l)=1.20
+B: l=2 log10B=10.41 #S=1 #Wmod=1 allW=true t=16.7s exps=[3, 2, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 1]
+  choose l=17 (est. log10 growth -9.73)
+  lift l=17 to 1: 24 tests, sum log10(1/sel)=22.81, 4log10(l)=4.92
+B: l=17 log10B=11.64 #S=1 #Wmod=1 allW=true t=16.7s exps=[3, 2, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1]
+  choose l=29 (est. log10 growth -12.81)
+  lift l=29 to 1: 20 tests, sum log10(1/sel)=23.57, 4log10(l)=5.85
+B: l=29 log10B=13.10 #S=1 #Wmod=1 allW=true t=16.7s exps=[3, 2, 1, 1, 1, 1, 1, 0, 0, 1, 0, 1, 1, 0, 1]
+  choose l=19 (est. log10 growth -13.58)
+  lift l=19 to 1: 24 tests, sum log10(1/sel)=26.51, 4log10(l)=5.12
+B: l=19 log10B=14.38 #S=1 #Wmod=1 allW=true t=16.7s exps=[3, 2, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 1]
+  choose l=31 (est. log10 growth -13.11)
+  lift l=31 to 1: 20 tests, sum log10(1/sel)=24.11, 4log10(l)=5.97
+B: l=31 log10B=15.87 #S=1 #Wmod=1 allW=true t=16.8s exps=[3, 2, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1]
+  choose l=23 (est. log10 growth -11.84)
+  lift l=23 to 1: 17 tests, sum log10(1/sel)=22.78, 4log10(l)=5.45
+B: l=23 log10B=17.23 #S=1 #Wmod=1 allW=true t=16.8s exps=[3, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1]
+  choose l=5 (est. log10 growth -12.28)
+  lift l=5 to 2: 30 tests, sum log10(1/sel)=33.62, 4log10(l)=2.80
+B: l=5 log10B=17.93 #S=1 #Wmod=1 allW=true t=16.8s exps=[3, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1]
+  choose l=7 (est. log10 growth -10.88)
+  lift l=7 to 2: 20 tests, sum log10(1/sel)=30.07, 4log10(l)=3.38
+B: l=7 log10B=18.78 #S=1 #Wmod=1 allW=true t=16.8s exps=[3, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1]
+  choose l=43 (est. log10 growth -10.73)
+  lift l=43 to 1: 17 tests, sum log10(1/sel)=19.18, 4log10(l)=6.53
+B: l=43 log10B=20.41 #S=1 #Wmod=1 allW=true t=17.0s exps=[3, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  choose l=2 (est. log10 growth -10.87)
+  lift l=2 to 4: 43 tests, sum log10(1/sel)=64.11, 4log10(l)=1.20
+B: l=2 log10B=20.71 #S=1 #Wmod=1 allW=true t=17.0s exps=[4, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  choose l=3 (est. log10 growth -6.57)
+  lift l=3 to 3: 20 tests, sum log10(1/sel)=24.37, 4log10(l)=1.91
+B: l=3 log10B=21.19 #S=1 #Wmod=1 allW=true t=17.0s exps=[4, 3, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  choose l=2 (est. log10 growth -6.00)
+  lift l=2 to 5: 25 tests, sum log10(1/sel)=40.73, 4log10(l)=1.20
+B: l=2 log10B=21.49 #S=1 #Wmod=1 allW=true t=17.0s exps=[5, 3, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  choose l=5 (est. log10 growth -2.18)
+  lift l=5 to 3: 8 tests, sum log10(1/sel)=10.74, 4log10(l)=2.80
+B: l=5 log10B=22.19 #S=1 #Wmod=1 allW=true t=17.0s exps=[5, 3, 3, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  choose l=13 (est. log10 growth -1.92)
+  lift l=13 to 2: 6 tests, sum log10(1/sel)=13.56, 4log10(l)=4.46
+B: l=13 log10B=23.30 #S=1 #Wmod=1 allW=true t=17.0s exps=[5, 3, 3, 2, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  choose l=2 (est. log10 growth -1.76)
+  lift l=2 to 6: 10 tests, sum log10(1/sel)=18.42, 4log10(l)=1.20
+B: l=2 log10B=23.61 #S=1 #Wmod=1 allW=true t=17.0s exps=[6, 3, 3, 2, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  choose l=3 (est. log10 growth -0.34)
+  lift l=3 to 4: 5 tests, sum log10(1/sel)=6.90, 4log10(l)=1.91
+B: l=3 log10B=24.08 #S=1 #Wmod=1 allW=true t=17.0s exps=[6, 4, 3, 2, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  choose l=11 (est. log10 growth 1.37)
+  lift l=11 to 2: 3 tests, sum log10(1/sel)=4.50, 4log10(l)=4.17
+B: l=11 log10B=25.12 #S=44 #Wmod=1 allW=true t=17.0s exps=[6, 4, 3, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1]

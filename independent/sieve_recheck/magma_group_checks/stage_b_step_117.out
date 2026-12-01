@@ -1,0 +1,8 @@
+// Output of stage_b_step_117.m: Magma V2.29-10, online calculator, 2026-12-01.
+step 117 q=20327  Magma #J=414207475  logged m=414207475  equal=true
+L_after basis maps to 0: true
+#H = 439 (logged gain 439)
+all w in A_q: true
+bad = 0
+
+

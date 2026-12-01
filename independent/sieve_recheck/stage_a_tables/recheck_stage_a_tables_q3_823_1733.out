@@ -1,0 +1,15 @@
+q=3 #J=27 =Mat([3, 3])  comps (l,b,#G_l): [[3, 19, 27]]
+   |A_q| mine=6 rust=6 ; dropped (P not in G) 0 ; #allowed classes mine=6 rust=6 ; lattices equal=1 ; sets equal=1
+   all 12 W residues accepted: 1
+   l=3: Z^4/(Lambda+l^b) has 27 classes, projection of allowed set: 6 classes
+q=823 #J=652190 =[2, 1; 5, 1; 7, 2; 11, 3]  comps (l,b,#G_l): [[2, 30, 2], [5, 13, 5], [7, 11, 49], [11, 8, 1331]]
+   |A_q| mine=405 rust=405 ; dropped (P not in G) 0 ; #allowed classes mine=405 rust=405 ; lattices equal=1 ; sets equal=1
+   all 12 W residues accepted: 1
+   l=2: Z^4/(Lambda+l^b) has 2 classes, projection of allowed set: 2 classes
+   l=5: Z^4/(Lambda+l^b) has 5 classes, projection of allowed set: 5 classes
+   l=7: Z^4/(Lambda+l^b) has 49 classes, projection of allowed set: 49 classes
+q=1733 #J=3085120 =[2, 6; 5, 1; 31, 1; 311, 1]  comps (l,b,#G_l): [[2, 30, 64], [5, 13, 5], [31, 6, 31]]
+   |A_q| mine=884 rust=884 ; dropped (P not in G) 0 ; #allowed classes mine=833 rust=833 ; lattices equal=1 ; sets equal=1
+   all 12 W residues accepted: 1
+   l=2: Z^4/(Lambda+l^b) has 64 classes, projection of allowed set: 64 classes
+   l=5: Z^4/(Lambda+l^b) has 5 classes, projection of allowed set: 5 classes

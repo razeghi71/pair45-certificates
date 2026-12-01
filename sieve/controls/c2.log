@@ -1,0 +1,24 @@
+# control=c2 sqd=0 #W=12 #probes=6 start16=true
+# stage A: 3240 primes q <= 30000, B primes [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47] exps [6, 4, 3, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+# qdata: 158 useful primes, 1234112 classes stored, t=20.6s
+  choose l=2 (est. log10 growth 1.10)
+  lift l=2 to 2: 1 tests, sum log10(1/sel)=0.03, 4log10(l)=1.20
+  probes: 5 distinct residues, all survive
+B: l=2 log10B=0.60 #S=240 #Wmod=12 allW=true t=20.6s exps=[2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  choose l=2 (est. log10 growth 1.19)
+  lift l=2 to 3: 2 tests, sum log10(1/sel)=0.04, 4log10(l)=1.20
+  probes: 6 distinct residues, all survive
+B: l=2 log10B=0.90 #S=3488 #Wmod=12 allW=true t=20.7s exps=[3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  choose l=2 (est. log10 growth 1.20)
+  lift l=2 to 4: 0 tests, sum log10(1/sel)=-0.00, 4log10(l)=1.20
+  probes: 6 distinct residues, all survive
+B: l=2 log10B=1.20 #S=55808 #Wmod=12 allW=true t=20.7s exps=[4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  choose l=2 (est. log10 growth 1.20)
+  lift l=2 to 5: 0 tests, sum log10(1/sel)=-0.00, 4log10(l)=1.20
+  probes: 6 distinct residues, all survive
+B: l=2 log10B=1.51 #S=892928 #Wmod=12 allW=true t=20.7s exps=[5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  choose l=3 (est. log10 growth 1.15)
+  lift l=3 to 1: 9 tests, sum log10(1/sel)=1.05, 4log10(l)=1.91
+  probes: 6 distinct residues, all survive
+B: l=3 log10B=1.98 #S=7230528 #Wmod=12 allW=true t=23.4s exps=[5, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  stop: best est. growth 0.44, #S=7230528

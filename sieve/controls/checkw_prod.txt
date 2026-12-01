@@ -1,0 +1,19 @@
+# control=prod sqd=1 primes used=511
+-10/1 125/1 v=[1, 0, 0, 0]: accepted by 511 primes, rejected by 0 [], skipped 0, WRONG rejections (P̃ ∈ A_q) 0
+-5/1 125/1 v=[0, 1, 0, 0]: accepted by 511 primes, rejected by 0 [], skipped 0, WRONG rejections (P̃ ∈ A_q) 0
+0/1 125/1 v=[0, 0, 1, 0]: accepted by 511 primes, rejected by 0 [], skipped 0, WRONG rejections (P̃ ∈ A_q) 0
+5/1 125/1 v=[0, 0, 0, 1]: accepted by 511 primes, rejected by 0 [], skipped 0, WRONG rejections (P̃ ∈ A_q) 0
+-10/1 -125/1 v=[-1, 0, 0, 0]: accepted by 511 primes, rejected by 0 [], skipped 0, WRONG rejections (P̃ ∈ A_q) 0
+-5/1 -125/1 v=[0, -1, 0, 0]: accepted by 511 primes, rejected by 0 [], skipped 0, WRONG rejections (P̃ ∈ A_q) 0
+0/1 -125/1 v=[0, 0, -1, 0]: accepted by 511 primes, rejected by 0 [], skipped 0, WRONG rejections (P̃ ∈ A_q) 0
+5/1 -125/1 v=[0, 0, 0, -1]: accepted by 511 primes, rejected by 0 [], skipped 0, WRONG rejections (P̃ ∈ A_q) 0
+10/1 125/1 v=[-1, -1, -1, -1]: accepted by 511 primes, rejected by 0 [], skipped 0, WRONG rejections (P̃ ∈ A_q) 0
+10/1 -125/1 v=[1, 1, 1, 1]: accepted by 511 primes, rejected by 0 [], skipped 0, WRONG rejections (P̃ ∈ A_q) 0
+15/1 625/1 v=[1, 0, 2, 2]: accepted by 511 primes, rejected by 0 [], skipped 0, WRONG rejections (P̃ ∈ A_q) 0
+35/1 6875/1 v=[-1, 1, 1, -1]: accepted by 511 primes, rejected by 0 [], skipped 0, WRONG rejections (P̃ ∈ A_q) 0
+15/1 -625/1 v=[-1, 0, -2, -2]: accepted by 286 primes, rejected by 225 [7, 11, 13, 37, 41, 43, 59, 67], skipped 0, WRONG rejections (P̃ ∈ A_q) 0
+35/1 -6875/1 v=[1, -1, -1, 1]: accepted by 276 primes, rejected by 235 [13, 17, 19, 23, 53, 61, 67, 71], skipped 0, WRONG rejections (P̃ ∈ A_q) 0
+-31/4 5207/32 v=[2, 2, 4, 2]: accepted by 270 primes, rejected by 241 [7, 13, 19, 23, 37, 53, 61, 89], skipped 0, WRONG rejections (P̃ ∈ A_q) 0
+-31/4 -5207/32 v=[-2, -2, -4, -2]: accepted by 275 primes, rejected by 236 [37, 43, 53, 59, 67, 73, 79, 83], skipped 0, WRONG rejections (P̃ ∈ A_q) 0
+100/9 49375/243 v=[0, 2, 1, 2]: accepted by 267 primes, rejected by 243 [7, 37, 61, 71, 73, 83, 89, 101], skipped 1, WRONG rejections (P̃ ∈ A_q) 0
+100/9 -49375/243 v=[0, -2, -1, -2]: accepted by 267 primes, rejected by 243 [17, 37, 41, 53, 67, 71, 83, 89], skipped 1, WRONG rejections (P̃ ∈ A_q) 0

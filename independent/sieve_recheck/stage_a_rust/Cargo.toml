@@ -1,0 +1,12 @@
+[package]
+name = "stage_a_sieve"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+rayon = "1"
+rustc-hash = "2"
+
+[profile.release]
+opt-level = 3
+debug = false

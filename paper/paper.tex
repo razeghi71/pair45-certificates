@@ -1,0 +1,1185 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\DeclareFontEncoding{OT2}{}{}
+\DeclareFontSubstitution{OT2}{wncyr}{m}{n}
+\newcommand{\textcyr}[1]{{\fontencoding{OT2}\fontfamily{wncyr}\fontseries{m}\fontshape{n}%
+  \selectfont #1}}
+\newcommand{\Sha}{\mbox{\textcyr{Sh}}}
+\newcommand{\hh}{\hat{h}}
+
+\begin{document}
+
+\raggedbottom
+\title[Columns 4 and 5 of Pascal's triangle meet only at 126]{Columns 4 and 5 of Pascal's
+triangle meet only at 126}
+
+\author{Mohammad Razeghi}
+\address{Independent researcher, Norway}
+\email{razeghi71@gmail.com}
+\urladdr{https://orcid.org/0009-0005-1046-1155}
+
+\begin{abstract}
+We show that the only integer solutions of $\binom{x}{4}=\binom{y}{5}$ with $x\ge4$, $y\ge5$ are
+$(4,5)$ and $(9,9)$. Thus $126=\binom94=\binom95$ is the only integer greater than $1$ that occurs
+both in column $4$ and in column $5$ of Pascal's triangle. The equation defines a curve of genus
+$6$ that is a double cover of the genus-$2$ curve $Y^2=X^5-125X^3+2500X+15625$, whose Jacobian has
+Mordell--Weil rank $4$, so Chabauty's method does not apply. Following Bugeaud, Mignotte, Siksek,
+Stoll and Tengely, we combine a $2$-descent, an explicit lower bound for linear forms in logarithms
+and a Mordell--Weil sieve. The condition that a point lifts to the genus-$6$ curve enters the sieve
+as a quadratic-residue condition at each prime. The proof is computer-assisted.
+\end{abstract}
+
+\subjclass[2020]{Primary 11D41; Secondary 11B65, 11G30, 11J86, 11Y50}
+\keywords{equal binomial coefficients, genus 2 curves, Mordell--Weil sieve, Baker's method}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Equal binomial coefficients}
+Singmaster \cite{Singmaster71} asked how often an integer $t>1$ can occur in Pascal's triangle
+and conjectured that the number of occurrences is bounded. Apart from the trivial occurrences
+$t=\binom{t}{1}=\binom{t}{t-1}$ and the symmetry $\binom{n}{k}=\binom{n}{n-k}$, this leads to the
+equation
+\begin{equation}\label{eq:main}
+  \binom{n}{k}=\binom{m}{l},\qquad 2\le k<l,\quad 2k\le n,\quad 2l\le m .
+\end{equation}
+The known solutions are
+\begin{gather*}
+\binom{16}{2}=\binom{10}{3},\quad \binom{56}{2}=\binom{22}{3},\quad \binom{120}{2}=\binom{36}{3},\quad
+\binom{21}{2}=\binom{10}{4},\\
+\binom{153}{2}=\binom{19}{5},\quad \binom{78}{2}=\binom{15}{5}=\binom{14}{6},\quad
+\binom{221}{2}=\binom{17}{8},
+\end{gather*}
+and the infinite family $\binom{F_{2i+2}F_{2i+3}}{F_{2i}F_{2i+3}}
+=\binom{F_{2i+2}F_{2i+3}-1}{F_{2i}F_{2i+3}+1}$ of Lind \cite{Lind68} and Singmaster
+\cite{Singmaster75}, which has $k$ growing. De Weger \cite{deWeger97} conjectured that there are
+no others. Blokhuis, Brouwer and de Weger \cite{BBdW} found no further solution with
+$\binom{n}{k}\le 10^{60}$ or $n\le 10^{6}$.
+
+For fixed $(k,l)$, \eqref{eq:main} is an equation $f(x)=g(y)$ in separated variables.
+Matom\"aki, Radziwi\l{}\l{}, Shao, Tao and Ter\"av\"ainen \cite[Remark~1.5]{MRSTT} note that for
+fixed $2\le k<l$ it has only finitely many solutions, via Siegel's theorem, and refer to
+Beukers, Shorey and Tijdeman \cite{BST}. The theorem of \cite{BST} is stated for equal products
+$x(x+d_1)\cdots(x+(k-1)d_1)=y(y+d_2)\cdots(y+(l-1)d_2)$ of terms of arithmetic progressions
+(see the survey \cite[Thm.~5.7]{KresoTichy}), while the binomial equation carries the extra factors
+$l!$ and $k!$.
+For the pair $(4,5)$ alone, finiteness is immediate from Siegel's theorem \cite{Siegel}, since the
+curve \eqref{eq:D} below is geometrically irreducible of genus $6$. All these proofs are
+ineffective. Complete solutions are known for these pairs, as listed in \cite[Thm.~1]{BBdW}
+(see also \cite[\S2]{BMSST}):
+\begin{itemize}
+\item $(2,3)$: Avanesov \cite{Avanesov};
+\item $(2,4)$: de Weger \cite{deWeger96} and, independently, Pint\'er \cite{Pinter};
+\item $(3,4)$: Mordell \cite{Mordell}, via $Y(Y+1)=X(X+1)(X+2)$;
+\item $(2,6)$, $(2,8)$, $(3,6)$, $(4,6)$, $(4,8)$: Stroeker and de Weger \cite{SdW}, with linear
+forms in elliptic logarithms on genus-$1$ curves;
+\item $(2,5)$: Bugeaud, Mignotte, Siksek, Stoll and Tengely \cite{BMSST}, on a genus-$2$ curve
+whose Jacobian has rank $6$.
+\end{itemize}
+In every case except $(2,5)$ the equation reduces to curves of genus $1$ (or to Thue equations).
+Stroeker and de Weger observed that for $k=2$ or $k=4$ and $l\ge5$ the equation defines a
+hyperelliptic curve of genus $\lfloor(l-1)/2\rfloor\ge2$, and judged the available techniques
+``too complex by far, even for the case'' $(k,l)=(2,5)$ \cite[p.~1259]{SdW}. The pair $(2,5)$ was
+posed as an open problem at the 2007 Leiden meetings on Diophantine equations
+\cite[Problem~2]{EvertseTijdeman} and solved in \cite{BMSST}. For $(2,7)$, a hyperelliptic curve
+of genus~$3$, Stoll determined generators of the
+Mordell--Weil group, of rank~$9$, and left the integral points undetermined
+\cite[\S12]{Stoll17}.
+Among the pairs with $l\le 5$ the open cases were $(3,5)$ and $(4,5)$. Neither appears in the
+list of verified pairs in \cite[Remark~1.4]{MRSTT}, and Blokhuis, Brouwer and de Weger single them
+out as the dominant cases of their search \cite[\S2.2]{BBdW}. To our knowledge neither the pair
+$(4,5)$ nor the Mordell--Weil groups of the associated curves have been treated in the literature
+(see \cite{SdW,BMSST,BBdW,GKTU}).
+
+\subsection{Result}
+For an integer $x$ write $\binom{x}{k}=x(x-1)\cdots(x-k+1)/k!$.
+
+\begin{theorem}\label{thm:main}
+The integer solutions $(x,y)$ of $\binom{x}{4}=\binom{y}{5}$ are exactly the $24$ pairs
+\begin{itemize}
+\item $(x,y)$ with $x\in\{0,1,2,3\}$ and $y\in\{0,1,2,3,4\}$ (value $0$);
+\item $(4,5)$ and $(-1,5)$ (value $1$);
+\item $(9,9)$ and $(-6,9)$ (value $126$).
+\end{itemize}
+\end{theorem}
+
+\begin{corollary}\label{cor:main}
+If $n\ge 4$ and $m\ge 5$, then $\binom{n}{4}=\binom{m}{5}$ only for $(n,m)=(4,5)$
+\textup{(}$\binom44=\binom55=1$\textup{)} and $(n,m)=(9,9)$ \textup{(}$\binom94=\binom95=126$\textup{)}.
+In particular \eqref{eq:main} has no solution with $(k,l)=(4,5)$: no integer occurs both in
+column $4$ and in column $5$ of the left half $2k\le n$ of Pascal's triangle.
+\end{corollary}
+
+With Corollary~\ref{cor:main}, every pair $2\le k<l\le 5$ except $(3,5)$ is solved.
+
+\subsection{Method}
+Multiplying by $120$, the equation becomes
+\begin{equation}\label{eq:D}
+  D:\quad 5x(x-1)(x-2)(x-3)=y(y-1)(y-2)(y-3)(y-4),
+\end{equation}
+a curve of genus $6$. The involution $\iota:x\mapsto 3-x$ has quotient the genus-$2$ curve
+\[
+  C:\quad Y^2=F(X)=X^5-125X^3+2500X+15625,
+\]
+and integral points of $D$ map to integral points of $C$ (Section~\ref{sec:reduction}).
+Let $J$ be the Jacobian of $C$. We use the method of \cite{BMSST}:
+\begin{enumerate}
+\item a $2$-descent gives $\operatorname{rank}J(\Q)=4$, and Magma's saturation gives a basis
+(Section~\ref{sec:mw});
+\item the bound of \cite[Thm.~9.2]{BMSST} gives $\log|X|\le 7.9855\cdot10^{532}$
+(Section~\ref{sec:baker});
+\item a Mordell--Weil sieve shows that the image of an unknown integral point in $J(\Q)$ lies in
+$W+\varphi(L)$ with $W$ the $12$ known images and $L\subset\Z^4$ a lattice of minimum
+$3.549\cdot10^{271}$ (Sections~\ref{sec:sieve} and \ref{sec:stagec});
+\item the height argument of \cite[Lemma~12.1]{BMSST} turns this into
+$\log|X|\ge 0.99\cdot 10^{542}$, a contradiction.
+\end{enumerate}
+The genus-$6$ curve enters only in the sieve, but there it is essential: a point of $C(\F_q)$ can
+be the reduction of an integral point of $D$ only if a certain element of $\F_q$ is a square
+(Lemma~\ref{lem:Aq}). Without this condition the sieve cannot exclude the six known rational
+points of $C$ that do not lift to $D$ (Section~\ref{sec:verification}).
+
+A local computation (Section~\ref{sec:local}) restricts the class of an integral point of $D$ in
+$J(\Q)/2J(\Q)$ to $5$ of the $16$ cosets. The proof does not need it; since each of the five cosets
+contains a known point, no restriction on the class modulo $2J(\Q)$ can do better.
+
+\subsection{Status of the computations}\label{sec:status}
+The proof is computer-assisted. It depends on:
+\begin{itemize}
+\item PARI/GP 2.19 \cite{PARI}: the class group and the unit group of the quintic field, both
+certified without GRH by \texttt{bnfcertify}; the $2$-descent; the local computation of
+Section~\ref{sec:local}; the evaluation of the Baker bound; and exact lattice reduction;
+\item Magma 2.29-10 \cite{Magma}: \texttt{MordellWeilGroupGenus2} (saturation, based on the
+height bounds of Stoll and of M\"uller--Stoll \cite{Stoll99,Stoll02,MullerStoll}) and
+\texttt{HeightPairingMatrix} (canonical heights by the algorithm of M\"uller and Stoll
+\cite{MullerStoll}). How these enter is described in Section~\ref{sec:magma};
+\item our implementation of the sieve in Rust. Every Stage-B step was rechecked by independent
+code. For Stage~A, an independent program reproduced the residue sets after every lift and the
+final state, and $33$ individual rejections were reproved
+(Section~\ref{sec:verification}).
+\end{itemize}
+The rank is unconditional and does not use Magma. The saturation and the height pairing are
+Magma's. They were not reproved, but the saturation was cross-checked in PARI at all odd primes
+$\ell\le 200$ (Section~\ref{sec:magma}). The code, the certificates (residue sets, the lattice
+chain of Stage~B, the final lattice) and the independent programs are in the supplementary
+material, also available at \url{https://github.com/razeghi71/pair45-certificates}; the numbers
+needed to check the Baker bound and Lemma~\ref{lem:12.1} by hand are printed in
+Appendix~\ref{app:data}. The use of AI tools is described at the end of the paper.
+
+\section{The genus-6 curve and its genus-2 quotient}\label{sec:reduction}
+
+\begin{proposition}\label{prop:map}
+Put $P_4(x)=x(x-1)(x-2)(x-3)$ and $P_5(y)=y(y-1)(y-2)(y-3)(y-4)$. In $\Z[x,y]$,
+\[
+  F\bigl(5(y-2)\bigr)-\bigl(125(x^2-3x+1)\bigr)^2=-3125\bigl(5P_4(x)-P_5(y)\bigr).
+\]
+Hence $\pi:(x,y)\mapsto(X,Y)=\bigl(5(y-2),\,125(x^2-3x+1)\bigr)$ maps $D$ to $C$, it maps
+integral points to integral points, it satisfies $\pi\circ\iota=\pi$ for $\iota(x,y)=(3-x,y)$,
+and on $D$
+\begin{equation}\label{eq:square}
+  \frac{4Y}{125}+5=(2x-3)^2 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+With $s=y-2$ we have $P_5(y)=s(s^2-1)(s^2-4)=s^5-5s^3+4s$, and
+$F(5s)=3125(s^5-5s^3+4s)+15625$. Also $(x^2-3x+1)^2=P_4(x)+1$ and
+$4(x^2-3x+1)+5=(2x-3)^2$. Both sides of the identity are therefore
+$3125P_5(y)-15625P_4(x)$.
+\end{proof}
+
+The function field of $D$ is $\Q(C)\bigl(\sqrt{4Y+625}\bigr)$, a quadratic extension. The function
+$4Y+625$ on $C$ has a pole of order $5$ at $\infty$ and five simple zeros, since
+$F(X)-(625/4)^2$ has nonzero discriminant. By Riemann--Hurwitz the double cover is branched at
+these $6$ points and $g(D)=6$. This agrees with the genus $\bigl((k-1)(l-1)+1-\gcd(k,l)\bigr)/2$ of
+the generic member of the pencil $f(x)=c\,g(y)$ for polynomials $f,g$ of degrees $k,l$ with simple
+roots \cite[Thm.~4.2]{UZ}; here $f=P_4$, $g=P_5$, $c=1/5$. The affine model \eqref{eq:D} is smooth
+(the critical values of $P_4/24$ and $P_5/120$ are disjoint). The Jacobian of $D$ is isogenous to
+$J\times P$, where $P$, the Prym variety of $D\to C$, has dimension $4$.
+
+The discriminant of $F$ is $5^{20}\cdot 29^2\cdot 1009$, so the model $Y^2=F(X)$ has good
+reduction at every prime $q\notin\{2,5,29,1009\}$. The polynomial $F$ is irreducible with Galois
+group $S_5$ and one real root.
+
+\begin{lemma}\label{lem:intpts}
+The integral points of $D$ in Theorem~\ref{thm:main} map to the following $12$ points of $C$:
+$(X,\pm125)$ for $X\in\{-10,-5,0,5,10\}$, $(15,625)$ and $(35,6875)$. Conversely, the fibre of
+$\pi$ over each of these points consists of two of the $24$ points.
+\end{lemma}
+
+\begin{proof}
+Over $(X,Y)$ the points of $D$ are $y=X/5+2$ and the two roots of $x^2-3x+1=Y/125$, whose sum is
+$3$. For $Y=125$ the roots are $0,3$; for $Y=-125$ they are $1,2$; for $Y=625$ they are $4,-1$; for
+$Y=6875$ they are $9,-6$. The values $X=-10,\dots,10$ correspond to $y=0,\dots,4$, $X=15$ to
+$y=5$, and $X=35$ to $y=9$.
+\end{proof}
+
+A search for rational points on $C$ with PARI's \texttt{hyperellratpoints}, over $X$ with numerator
+at most $10^6$ and denominator at most $10^3$ in absolute value, finds $18$ affine points. They
+are the $12$ points of Lemma~\ref{lem:intpts}, the two integral points $(15,-625)$ and
+$(35,-6875)$, and the four points $(-31/4,\pm5207/32)$ and $(100/9,\pm49375/243)$. For the last six,
+$4Y/125+5$ is not the square of a rational number, so by \eqref{eq:square} they do not lift to
+$D(\Q)$.
+
+\section{The Mordell--Weil group}\label{sec:mw}
+
+Write $\alpha$ for a root of $F$, $K=\Q(\alpha)$, and
+\[
+  D_1,D_2,D_3,D_4=(X_i,125)-\infty,\qquad X_i=-10,-5,0,5 .
+\]
+These four divisor classes come from the trivial points $(0,y)$, $y=0,1,2,3$, of $D$.
+
+\subsection{Torsion}
+\begin{proposition}\label{prop:torsion}
+$J(\Q)_{\mathrm{tors}}=0$.
+\end{proposition}
+
+\begin{proof}
+For an odd prime $p$ of good reduction, $J(\Q)_{\mathrm{tors}}$ injects into $J(\F_p)$
+\cite[Appendix]{Katz}. From the characteristic polynomial of Frobenius,
+$\#J(\F_7)=107$ and $\#J(\F_{11})=178=2\cdot 89$, which are coprime. (Also $J(\Q)[2]=0$
+directly, because $F$ is irreducible of odd degree.)
+\end{proof}
+
+\subsection{Descent}
+The field $K$ has signature $(1,2)$, $\operatorname{disc}\mathcal{O}_K=29^2\cdot1009$ and
+$[\mathcal{O}_K:\Z[\alpha]]=5^{10}$. Its class number is $1$, certified by \texttt{bnfcertify}.
+The prime $2$ is inert, $5$ splits completely, $29=\mathfrak{p}^3\mathfrak{q}$ with
+$f(\mathfrak{q})=2$, and $1009=\mathfrak{p}^2\mathfrak{q}\mathfrak{r}$ with residue degrees
+$1,1,2$. Let $S$ be the set of the $11$ primes of $K$ above $2,5,29,1009$, and
+$K(S,2)=\{a\in K^*/K^{*2}:\ v_\mathfrak{p}(a)\ \text{even for}\ \mathfrak{p}\notin S\}$. Since the
+$S$-class group is trivial, $K(S,2)=\mathcal{O}_S^*/\mathcal{O}_S^{*2}$ has dimension
+$1+2+11=14$ (the sign, two fundamental units and $11$ $S$-unit generators).
+
+For a monic quintic, the map $[P-\infty]\mapsto X(P)-\alpha$ extends to an injective homomorphism
+$J(\Q)/2J(\Q)\to K^*/K^{*2}$ with image in the kernel of the norm to $\Q^*/\Q^{*2}$ \cite{Schaefer,Stoll01}.
+The $2$-Selmer group is the set of $a\in K(S,2)$ with square norm whose restriction lies in the
+image of $J(\Q_p)/2J(\Q_p)$ for every $p\in\{2,5,29,1009,\infty\}$.
+
+\begin{proposition}\label{prop:selmer}
+$\dim_{\F_2}\Sel^2(J/\Q)=4$, and the images of $D_1,\dots,D_4$ span it.
+\end{proposition}
+
+\begin{proof}[Computation]
+Over $\Q_p$, $F$ factors as $5$ (for $p=2$), $1+1+1+1+1$ ($p=5$), $2+3$ ($p=29$), $1+2+2$ ($p=1009$).
+Hence $\dim J(\Q_p)[2]=0,4,1,2$ and $\dim J(\Q_p)/2J(\Q_p)=\dim J(\Q_p)[2]+2[p=2]=2,4,1,2$. Over
+$\R$ there is one real root, so $\dim J(\R)[2]=2=g$ and $J(\R)/2J(\R)=0$; the condition at
+$\infty$ is positivity at the real embedding. Each local image was computed as the span of
+$x-\alpha$ for random $x\in\Q$ with $F(x)\in\Q_p^{*2}$, sampled until the span reached the
+dimension above; it then equals the image. Local square classes were read off from valuations
+and \texttt{nfislocalpower} at odd primes, and from \texttt{ideallog} in
+$(\mathcal{O}/8)^*$ at the inert prime above $2$, where $\Z[\alpha]$ is $2$-maximal. The norm map
+on $K(S,2)$ has rank $5$, and the intersection of the local conditions has dimension $4$. The
+classes of $x-\alpha$ for $x=-10,-5,0,5$ satisfy all conditions and are independent.
+\end{proof}
+
+\begin{theorem}\label{thm:rank}
+$\operatorname{rank}J(\Q)=4$, $\Sha(J/\Q)[2]=0$, and $D_1,\dots,D_4$ generate $J(\Q)/2J(\Q)$.
+\end{theorem}
+
+\begin{proof}
+$J(\Q)[2]=0$, so $J(\Q)/2J(\Q)\cong\F_2^{\,r}$ with $r=\operatorname{rank}J(\Q)$, and
+$r+\dim\Sha[2]=\dim\Sel^2=4$. By Proposition~\ref{prop:selmer} the images of $D_1,\dots,D_4$ in
+$\Sel^2$ are independent, and $J(\Q)/2J(\Q)\to\Sel^2$ is injective, so the $D_i$ are independent in
+$J(\Q)/2J(\Q)$ and $r\ge4$. Hence $r=4$, $\Sha[2]=0$, and the $D_i$ span
+$J(\Q)/2J(\Q)\cong\F_2^4$. In particular $J(\Q)=\langle D_i\rangle+2J(\Q)$, so multiplication by $2$
+is surjective on the finite group $J(\Q)/\langle D_i\rangle$, and $[J(\Q):\langle D_i\rangle]$ is odd.
+\end{proof}
+
+An independent check of the lower bound uses no descent. At $p=7703$, the first prime where $F$
+splits completely, $\#J(\F_{7703})=2^6\cdot916269$; the points $916269\,\tilde D_i$, $i=1,\dots,4$,
+lie in the $2$-Sylow subgroup and generate a subgroup of order $64$ whose $2$-torsion has order
+$16$, so they are independent modulo $2$.
+
+\subsection{A basis}
+\begin{theorem}[Magma]\label{thm:basis}
+$J(\Q)=\Z D_1\oplus\Z D_2\oplus\Z D_3\oplus\Z D_4$.
+\end{theorem}
+
+\begin{proof}[Computation]
+\texttt{MordellWeilGroupGenus2} (Magma 2.29-10) returns $\Z^4$ with both flags \texttt{true}
+(finite index; result proved correct), and generators $(0,-125)-\infty$, $(5,-125)-\infty$,
+$(-5,-125)-\infty$, $(x^2-5x-50,125)$, that is, the generators $-D_3,-D_4,-D_2,-(D_1+D_3+D_4)$.
+The last identity follows from $(x^2-5x-50,125)=(10,125)+(-5,125)-2\infty$ and from
+$\operatorname{div}(Y-125)=\sum_X(X,125)-5\infty$, $X\in\{0,\pm5,\pm10\}$, which gives
+\[
+  (10,125)-\infty=-(D_1+D_2+D_3+D_4).
+\]
+The change of basis between these generators and $(D_i)$ is unimodular. The regulator (Gram
+determinant of the height pairing) is $0.23439887706\ldots$ in both bases. How the saturation is
+proved is described in Section~\ref{sec:magma}.
+\end{proof}
+
+The other known points have coordinates
+\[
+  (15,625)-\infty=D_1+2D_3+2D_4,\qquad (35,6875)-\infty=-D_1+D_2+D_3-D_4,
+\]
+$(X_i,-125)-\infty=-D_i$, $(15,-625)-\infty=-(1,0,2,2)$, $(35,-6875)-\infty=(1,-1,-1,1)$,
+$(-31/4,\pm5207/32)-\infty=\pm(2,2,4,2)$ and $(100/9,\pm49375/243)-\infty=\pm(0,2,1,2)$, in
+coordinates with respect to $D_1,\dots,D_4$. In particular the set of images of the known
+integral points of $D$ is
+\begin{equation}\label{eq:W}
+  W=\{\pm e_1,\pm e_2,\pm e_3,\pm e_4,\ \pm(1,1,1,1),\ (1,0,2,2),\ (-1,1,1,-1)\}\subset\Z^4 .
+\end{equation}
+
+\subsection{Heights}\label{sec:heights}
+Let $h$ be the naive height on the Kummer surface used by Magma \cite{CasselsFlynn,Flynn} and $\hh$
+the canonical height. For an integral point $P=(X,Y)$ with $X\ne0$ the Kummer image of
+$P-\infty$ is $(0:1:X:X^2)$, with coprime integer coordinates, so
+\begin{equation}\label{eq:hX}
+  h\bigl([P-\infty]\bigr)=2\log|X| .
+\end{equation}
+(Magma: $h((35,6875)-\infty)=7.110696\ldots=2\log35$.) The height pairing matrix of
+$D_1,\dots,D_4$, computed by Magma, is
+\[
+M=\begin{pmatrix}
+ 1.33866308 & -0.18933965 & -0.13568763 & -0.54278378\\
+-0.18933965 &  0.87777317 & -0.20378814 &  0.06567627\\
+-0.13568763 & -0.20378814 &  0.76553195 & -0.36751272\\
+-0.54278378 &  0.06567627 & -0.36751272 &  0.77802973
+\end{pmatrix},
+\]
+with eigenvalues $1.7318080$, $1.0789156$, $0.7905978$, $0.1586765$ and determinant
+$0.234398877066$. The canonical heights $\hh(w)$ of the $12$ points of $W$ (see \eqref{eq:W})
+are $\hh(\pm e_1)=1.3386631$, $\hh(\pm e_2)=0.8777732$, $\hh(\pm e_3)=0.7655319$,
+$\hh(\pm e_4)=0.7780297$, $\hh(\pm(1,1,1,1))=1.0131266$ (the points $(10,\mp125)$),
+$\hh(1,0,2,2)=1.8589224$ (the point $(15,625)$) and $\hh(-1,1,1,-1)=3.5205816$ (the point
+$(35,6875)$). The last one gives the maximum, $\sqrt{3.5205816}=1.8763213$.
+
+\subsection{The Magma inputs}\label{sec:magma}
+We describe how the three Magma inputs enter.
+
+\emph{The height constant.} By the Magma handbook, \texttt{HeightConstant}$(J)$ ``computes a real
+number $c$ such that $h_K(P)\le\hh(P)+c$ for all $P\in J(\Q)$ \dots\ The second value returned is a
+bound for $|\mu_\infty|$, the contribution from the infinite place.'' Here the two values are
+$8.00501\ldots$ and $9.06879\ldots$. The first is an upper bound for $h-\hh$ and is not used;
+Lemma~\ref{lem:12.1} needs a lower bound, which we derive directly. Let
+$\delta_1,\dots,\delta_4$ be the duplication polynomials on the Kummer surface
+\cite{CasselsFlynn}; since $F\in\Z[X]$, they have integer coefficients. As in
+\cite[(1.1), (1.2)]{MullerStoll}, put $\tilde\varepsilon_v(x)=4\log\|x\|_v-\log\|\delta(x)\|_v$ and
+$\mu_v(P)=\sum_{n\ge0}4^{-n-1}\tilde\varepsilon_v(2^nP)$; then $\hh(P)=\lim_n4^{-n}h(2^nP)$ and
+$h-\hh=\sum_v\mu_v$ on $J(\Q)$. At a prime $p$, $\|\delta(x)\|_p\le\|x\|_p^4$ because the
+$\delta_j$ have integral coefficients, so $\mu_p\ge0$. At the real place, if $\|x\|_\infty=1$ then
+$|\delta_j(x)|\le\|\delta_j\|_1$, the sum of the absolute values of the coefficients of
+$\delta_j$. These sums are $1077061016$, $3700342633$, $53159935504$ and $653988790876$, so
+$\tilde\varepsilon_\infty\ge-\log653988790876$ and
+$\mu_\infty\ge-\frac13\log653988790876=-9.0687853496\ldots$, which is Magma's second value to all
+$30$ digits printed. Hence
+\[
+  h-\hh\ \ge\ \mu_\infty\ \ge\ -9.06879>-9.069=\mu_1 \qquad\text{on } J(\Q).
+\]
+
+\emph{The height pairing.} $M$ above, computed with the algorithm of M\"uller and Stoll
+\cite{MullerStoll}. It enters through $\mu_2$ and $\mu_3$ in Lemma~\ref{lem:12.1}. A consistency
+check: Magma's $\hh(5D_1)/25$ agrees with $\hh(D_1)$ to all $12$ printed digits.
+
+\emph{The saturation.} With verbose output, \texttt{MordellWeilGroupGenus2} reports: torsion
+trivial; upper bound $4$ for the rank (we use our unconditional descent for this, so it does not
+matter whether Magma's own rank bound assumes GRH); $18$ points from points on the curve
+generating a subgroup of rank $4$; ``Height difference bound is $5.8231$''; ``The MW lattice has
+(squared) covering radius $\le0.50727$''; a search for points up to height
+$561\approx\exp(5.8231+0.50727)$, which finds $331$ points, all in $\langle D_1,\dots,D_4\rangle$.
+Here the height is not the naive height $h$ of Section~\ref{sec:heights} but the modified naive
+height $h'$ of M\"uller and Stoll \cite[\S17]{MullerStoll}: $5.8231$ is the value of
+\texttt{HeightConstant}$(J:\texttt{Modified:=true})$, an upper bound for $h'-\hh$ (for $h$ the
+corresponding bound is $8.00501$). This is the standard argument \cite[\S7]{Stoll02}: every class
+of $J(\Q)/\langle D_i\rangle$ contains a point of canonical height at most the squared covering
+radius, hence with $h'\le5.8231+0.50727$, and all such points lie in $\langle D_i\rangle$. It
+rests on the M\"uller--Stoll bound for $h'-\hh$ and on the completeness of the point search, and
+not on GRH. The modified height is used only here; Lemma~\ref{lem:12.1} uses $h$. The erratum
+\cite{MullerStollErr} to \cite{MullerStoll} corrects the local bound only at primes where the
+reduction of $C$ has three nodes. Here the conductor is $2^4\cdot5^4\cdot29^2\cdot1009$ (Magma), so
+the reduction at $2$ and $5$ is not semistable, and at $29$ and $1009$ the regular model has a
+single component; none of these is a three-node fibre, so the erratum does not affect the bound.
+
+As a cross-check that uses no Magma code, we verified in PARI that $\langle D_1,\dots,D_4\rangle$
+is $\ell$-saturated in $J(\Q)$ for every odd prime $\ell\le 200$. For a good prime $q$ with
+$\ell\,\|\,\#J(\F_q)$, the points $(\#J(\F_q)/\ell)\tilde D_i$ lie in a cyclic group of order
+$\ell$; their discrete logarithms give a linear form on $\F_\ell^4$ that vanishes on every
+$a$ with $\sum a_iD_i\in\ell J(\Q)$. For each $\ell$, at most a few such primes give four
+independent forms; for example $q=13,37,59,67,101,103$ for $\ell=3$. With Theorem~\ref{thm:rank}
+(odd index) this covers every prime $\ell\le200$. If one also uses Magma's point search,
+every nonzero point of $J(\Q)$ has $\hh\ge\min(0.50727,\,\hh(D_3))=0.50727$, since a point of smaller
+canonical height would have been found (it has $h'\le5.8231+0.50727$) and
+$\min_{0\ne a\in\Z^4}aMa^t=\hh(D_3)=0.7655$. Hermite's
+inequality in dimension $4$ then gives $\operatorname{Reg}J(\Q)\ge0.50727^4/4$ and
+$[J(\Q):\langle D_i\rangle]^2\le0.23440/(0.50727^4/4)<15$, so the index is at most $3$, and the
+cases $2$ and $3$ are excluded by the descent and by the PARI check.
+
+\section{Local restrictions}\label{sec:local}
+
+This section is not needed for the proof of Theorem~\ref{thm:main}: the Baker bound of
+Section~\ref{sec:baker} is evaluated for all $16$ cosets, and Stage~A of the sieve also closes when
+it starts from all $16$ cosets (Section~\ref{sec:verification}). Since each of the five remaining
+cosets contains a known point (see the end of this section), the result is optimal among
+restrictions on the class modulo $2J(\Q)$.
+
+For $c\in\{0,1\}^4$ put $\kappa_c=\prod_i(X_i-\alpha)^{c_i}$. By Theorem~\ref{thm:rank} and
+\cite[Lemma~3.1]{BMSST}, an integral point $P$ of $C$ with $[P-\infty]\equiv\sum c_iD_i\pmod{2J(\Q)}$
+satisfies $X-\alpha\in\kappa_c K^{*2}$, hence $X-\alpha\equiv\kappa_c$ in
+$K_\mathfrak{p}^*/K_\mathfrak{p}^{*2}$ for every prime $\mathfrak{p}$ of $K$.
+
+\begin{proposition}\label{prop:cosets}
+If $(x,y)\in D(\Z)$ and $P=\pi(x,y)$, then
+\[
+  [P-\infty]\equiv D_1,\ D_2,\ D_3,\ D_4\ \text{or}\ D_1+D_2+D_3+D_4\pmod{2J(\Q)}.
+\]
+\end{proposition}
+
+\begin{proof}[Computation]
+For a prime $p$ we compute a set containing the classes of $X-\alpha=5(y-2)-\alpha$ in
+$\prod_{\mathfrak{p}\mid p}K_\mathfrak{p}^*/K_\mathfrak{p}^{*2}$ for all $(x,y)\in D(\Z_p)$, by a
+tree search over cells $(x,y)\bmod p^k$ that satisfy \eqref{eq:D} modulo $p^k$. A cell is closed
+when the class is constant on it and either already recorded or attained at a Hensel-certified
+$\Z_p$-point inside it; otherwise it is subdivided into its lifts that satisfy \eqref{eq:D} modulo
+$p^{k+1}$. Constancy: at $p=2$, $F$ has no root modulo $2$, so $X-\alpha$ is a unit, and unit
+square classes in the unramified completion of $K$ at $2$ are determined modulo $8$; at odd $p$
+the class is constant once $v_\mathfrak{p}(X-X_0)>v_\mathfrak{p}(X_0-\alpha)$. A prime is used only
+if no cell remains open at the maximal depth $k_{\max}$, which is $12$ for $p=2$, $8$ for $p=5$,
+$5$ for the other $p<20$, $3$ for $20<p<100$ and $2$ for $p=1009$. Every $\Z_p$-point lies in a
+live cell, so the recorded set contains all attained classes. Writing a coset as
+$c=(c_1,c_2,c_3,c_4)$, the prime $2$
+excludes $c=(0,0,0,0)$, $(0,1,1,1)$, $(1,0,1,1)$, $(1,1,0,0)$; the prime $5$ excludes $(0,0,1,1)$,
+$(0,1,0,1)$, $(0,1,1,0)$, $(1,0,0,1)$, $(1,0,1,0)$, $(1,1,0,1)$, $(1,1,1,0)$; and the primes
+$3\le p\le59$ exclude nothing further ($11$, $41$ and $1009$ were not usable: cells remained open at
+depth $k_{\max}$).
+\end{proof}
+
+Each of the five cosets contains a known point: $(X_i,\pm125)\equiv D_i$, $(15,625)\equiv D_1$
+and $(10,125)\equiv(35,6875)\equiv D_1+D_2+D_3+D_4$.
+
+\section{The Baker bound}\label{sec:baker}
+
+\begin{theorem}[{\cite[Thm.~9.2]{BMSST}}]\label{thm:BMSST3}
+Let $\alpha$ be an algebraic integer of degree at least $3$, $\kappa$ an integer of $K=\Q(\alpha)$,
+$\alpha_1,\alpha_2,\alpha_3$ distinct conjugates of $\alpha$ and $\kappa_1,\kappa_2,\kappa_3$ the
+corresponding conjugates of $\kappa$. Let
+$K_1=\Q(\alpha_1,\alpha_2,\sqrt{\kappa_1\kappa_2})$, $K_2=\Q(\alpha_1,\alpha_3,\sqrt{\kappa_1\kappa_3})$,
+$K_3=\Q(\alpha_2,\alpha_3,\sqrt{\kappa_2\kappa_3})$ and
+$\mathbb{L}=\Q(\alpha_1,\alpha_2,\alpha_3,\sqrt{\kappa_1\kappa_2},\sqrt{\kappa_1\kappa_3})$. Let $R$
+bound the regulators of $K_1,K_2,K_3$, let $r$ be the maximum of their unit ranks, and
+$c_j^*=\max_i c_j(K_i)$, where for a number field $\mathbb{K}$ of degree $d$ and unit rank $r$
+\cite[Lemmas~6.1--6.3]{BMSST}
+\[
+  c_1=\frac{(r!)^2}{2^{r-1}d^r},\quad c_2=c_1\Bigl(\frac{d}{\partial_{\mathbb{K}}}\Bigr)^{r-1},\quad
+  c_3=c_1\frac{d^r}{\partial_{\mathbb{K}}},\quad c_4=rd\,c_3,\quad
+  c_5=\frac{r^{r+1}}{2\partial_{\mathbb{K}}^{r-1}},
+\]
+with Voutier's constant \cite{Voutier} $\partial_{\mathbb{K}}=\log2/d$ for $d\le2$ and
+$\partial_{\mathbb{K}}=\frac14\bigl(\log\log d/\log d\bigr)^3$ for $d\ge3$. Let
+\[
+  N=\max_{1\le i,j\le3}\bigl|\operatorname{Norm}_{\Q(\alpha_i,\alpha_j)/\Q}
+  \bigl(\kappa_i(\alpha_i-\alpha_j)\bigr)\bigr|^2,\qquad
+  H^*=c_5^*R+\frac{\log N}{\min_i[K_i:\Q]}+h(\kappa),
+\]
+\begin{gather*}
+  A_1^*=2H^*\cdot C(\mathbb{L},2r+1)\cdot(c_1^*)^2\,\partial_{\mathbb{L}/\mathbb{L}}\cdot
+  \bigl(\max_i\partial_{\mathbb{L}/K_i}\bigr)^{2r}R^2,\\
+  A_2^*=2H^*+A_1^*+A_1^*\log\bigl((2r+1)\max\{c_4^*,1\}\bigr),
+\end{gather*}
+with $C(\mathbb{L},n)=3\cdot30^{n+4}(n+1)^{5.5}d^2(1+\log d)$, $d=[\mathbb{L}:\Q]$, from Matveev's
+theorem \cite{Matveev}, and $\partial_{\mathbb{L}/\mathbb{K}}=\max\{[\mathbb{L}:\Q],\,
+[\mathbb{K}:\Q]\partial_{\mathbb{K}}',\,0.16[\mathbb{K}:\Q]/\partial_{\mathbb{K}}\}$ with
+$\partial_{\mathbb{K}}'=(1+\pi^2/\partial_{\mathbb{K}}^2)^{1/2}$ \cite[Lemmas~4.3 and~7.1]{BMSST}.
+If $x\in\Z\setminus\{0\}$ satisfies $x-\alpha=\kappa\xi^2$ with $\xi\in K$, then
+\[
+  \log|x|\le 8A_1^*\log(4A_1^*)+8A_2^*+H^*+20\log2+13h(\kappa)+19h(\alpha).
+\]
+\end{theorem}
+
+\begin{proposition}\label{prop:baker}
+Every integral point $(X,Y)$ of $C$ satisfies $\log|X|\le 7.9855\cdot10^{532}$.
+\end{proposition}
+
+\begin{proof}[Computation]
+We apply Theorem~\ref{thm:BMSST3} to the $16$ values $\kappa_c$, $c\in\{0,1\}^4$; by
+Theorem~\ref{thm:rank} and \cite[Lemma~3.1]{BMSST} this covers every integral point. The
+inputs:
+\begin{itemize}
+\item Each $\kappa_c$ is replaced by a representative of the same class in $K^*/K^{*2}$: even
+parts of the valuations at the five primes above $5$ are removed (all principal, since $K$ has
+class number $1$), and the height is minimised over $\kappa\varepsilon_1^{2a}\varepsilon_2^{2b}$,
+$|a|,|b|\le6$, keeping algebraic integers. All $16$ representatives are integral, with
+$|N_{K/\Q}\kappa|\in\{1,5^2,5^4\}$;
+they are listed in Table~\ref{tab:kappa}. Without this reduction the final bound is
+$6.9\cdot10^{737}$.
+\item $E=\Q(\alpha_1,\alpha_2)$ has degree $20$, is totally complex, and is ramified only at $29$
+and $1009$, with $D_E=29^{12}\cdot1009^7$. (At $1009$ inertia is a transposition, with $13$ orbits
+on the $20$ ordered pairs of roots; at $29$ it is a $3$-cycle with $8$ orbits.)
+\item $K_i=E(\sqrt{\kappa_1\kappa_2})$ has degree $40$, or $20$ if $\kappa_1\kappa_2\in E^{*2}$; both
+cases are evaluated and the maximum is taken. $K_i$ is totally complex with unit rank $19$ (or
+$9$). Since $\operatorname{Gal}(F)=S_5$ is $2$-transitive, $K_1,K_2,K_3$ are conjugate.
+$D_{K_i}\le D_E^2\cdot4^{20}\cdot|N\kappa|^8$, the number of roots of unity is at most
+$\max\{m:\varphi(m)\mid d\}$ (doubled if odd), and $R$ is the bound of Landau \cite{Landau} in the
+form of \cite[Lemma~5.1]{BMSST}.
+\item $[\mathbb{L}:\Q]\le240$ ($60$ for $\kappa=1$); the bound increases with this degree.
+\item $N=\bigl(|N\kappa|^4\cdot|\operatorname{disc}F|\bigr)^2$, and $h(\alpha)$ is computed from
+the complex roots of $F$.
+\end{itemize}
+The results are in Table~\ref{tab:baker}, and the intermediate constants for the worst coset are in
+Table~\ref{tab:bakerconst}. The maximum is $7.9855\cdot10^{532}$.
+\end{proof}
+
+\begin{table}[ht]
+\caption{Theorem~\ref{thm:BMSST3} for the $16$ cosets $\sum c_iD_i$.}\label{tab:baker}
+\begin{tabular}{lcccc}
+\toprule
+cosets & $|N\kappa|$ & $[K_i:\Q]$ & bound for $R$ & bound for $\log|X|$\\
+\midrule
+$0$ & $1$ & $20$ & $4.53\cdot10^{27}$ & $2.146\cdot10^{222}$\\
+the $10$ cosets with $\sum c_i\in\{2,3\}$ & $5^2$ & $40$ & $3.08\cdot10^{70}$ & $2.142\cdot10^{510}$\\
+$D_1,D_2,D_3,D_4,\ D_1+D_2+D_3+D_4$ & $5^4$ & $40$ & $1.0165\cdot10^{78}$ & $7.985\cdot10^{532}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The worst cosets are exactly the five cosets of Proposition~\ref{prop:cosets}, so the local
+restriction does not improve the Baker bound.
+
+\section{The Mordell--Weil sieve}\label{sec:sieve}
+
+Let $j:C\to J$, $P\mapsto[P-\infty]$, and $\varphi:\Z^4\to J(\Q)$, $a\mapsto\sum a_iD_i$, an
+isomorphism by Theorem~\ref{thm:basis}. We identify $W$ in \eqref{eq:W} with a set of $12$ points
+of $J(\Q)$. For a prime $q\notin\{2,5,29,1009\}$ let $\varphi_q:\Z^4\to J(\F_q)$,
+$a\mapsto\sum a_i\tilde D_i$, and $m_q=\#J(\F_q)$. Let $\mathcal{A}_q\subset J(\F_q)$ be the set of
+classes $[\bar P-\infty]$ with $\bar P=(x_0,y_0)\in C(\F_q)$ affine and
+$4y_0/125+5$ a square in $\F_q$ (zero included). In Mumford representation these are the classes
+$(x-x_0,\,y_0)$ of degree $1$.
+
+\begin{lemma}\label{lem:Aq}
+If $(x,y)\in D(\Z)$, $P=\pi(x,y)$ and $q\notin\{2,5,29,1009\}$, then the reduction of $j(P)$ lies
+in $\mathcal{A}_q$.
+\end{lemma}
+
+\begin{proof}
+$P=(X,Y)$ has integer coordinates, so it reduces to the affine point $\bar P=(X\bmod q,Y\bmod q)$,
+and reduction $J(\Q)\to J(\F_q)$ maps $[P-\infty]$ to $[\bar P-\infty]$ since $C$ has good reduction
+at $q$. By \eqref{eq:square}, $4\bar Y/125+5=(2x-3)^2\bmod q$ is a square.
+\end{proof}
+
+Since $\mathcal{A}_q$ contains only about half of the affine points of $C(\F_q)$, each prime
+excludes roughly twice as many residues as the sieve on $C$ alone.
+
+\subsection{Stage A}
+For a smooth integer $B=\prod\ell^{b_\ell}$, Stage~A shows $j(\pi(D(\Z)))\subset W+\varphi(B\Z^4)$.
+Fix $q$ as above. For $\ell\mid B$ with $\ell^{e}\,\|\,m_q$ put
+$d_{k}=(m_q/\ell^{e})\tilde D_k$, let $G_{q,\ell}=\langle d_1,\dots,d_4\rangle$ (the $\ell$-Sylow
+subgroup of $\varphi_q(\Z^4)$), $\psi_{q,\ell}:\Z^4\to G_{q,\ell}$, $c\mapsto\sum c_kd_k$, and
+$\Lambda_{q,\ell}=\ker\psi_{q,\ell}$. Then $\psi_{q,\ell}$ induces
+$\Z^4/(\Lambda_{q,\ell}+\ell^{b}\Z^4)\cong G_{q,\ell}/\ell^{b}G_{q,\ell}$. Let $\Sigma_q(B)$ be the
+set of tuples
+\[
+  \Bigl(\psi_{q,\ell}^{-1}\bigl((m_q/\ell^{e})\,z\bigr)\bmod\Lambda_{q,\ell}+\ell^{b_\ell}\Z^4\Bigr)_{\ell\mid B},
+  \qquad z\in\mathcal{A}_q\ \text{with}\ (m_q/\ell^e)z\in G_{q,\ell}\ \text{for all}\ \ell\mid B .
+\]
+
+\begin{lemma}\label{lem:stageA}
+If $(x,y)\in D(\Z)$ and $j(\pi(x,y))=\varphi(a)$, then
+$\bigl(a\bmod\Lambda_{q,\ell}+\ell^{b_\ell}\Z^4\bigr)_{\ell\mid B}\in\Sigma_q(B)$. This condition
+depends only on $a\bmod B$.
+\end{lemma}
+
+\begin{proof}
+Let $z$ be the reduction of $\varphi(a)$; then $z=\varphi_q(a)\in\mathcal{A}_q$ by
+Lemma~\ref{lem:Aq}, and $(m_q/\ell^e)z=\psi_{q,\ell}(a)\in G_{q,\ell}$, so $z$ contributes the tuple
+of $a$. The second statement holds because $a\equiv a'\pmod B$ implies
+$a\equiv a'\pmod{\ell^{b_\ell}\Z^4}$.
+\end{proof}
+
+The same $z$ serves all $\ell$. The test is therefore a weakening of the condition
+$\varphi_q(a)\in\mathcal{A}_q+B\varphi_q(\Z^4)$ of the sieve of Bruin and Stoll \cite{BruinStoll}
+and of \cite[\S10]{BMSST}, with $j(C(\F_q))$ replaced by the smaller set $\mathcal{A}_q$: the set
+$\Sigma_q(B)$ only requires $(m_q/\ell^e)z\in G_{q,\ell}$ for $\ell\mid B$, not
+$z\in\varphi_q(\Z^4)$, so it may accept more residues, which is harmless. The proof of
+Lemma~\ref{lem:stageA} does not use that $m_q=\#J(\F_q)$; that only makes $G_{q,\ell}$ the full
+$\ell$-Sylow subgroup. In the implementation it matters that $\Lambda_{q,\ell}$ is the whole kernel
+of $\psi_{q,\ell}$: a smaller lattice would make the classes finer and could reject a genuine
+residue. It is computed by enumerating $G_{q,\ell}$, adjoining $d_1,\dots,d_4$ one at a time; the
+four triangular relations found this way span a lattice of index $\#G_{q,\ell}$, hence all of
+$\Lambda_{q,\ell}$.
+
+The residue sets are built by lifting. Start with $B_0=2$ and $S_0$ the five classes of
+Proposition~\ref{prop:cosets}. If $B_i=\ell B_{i-1}$, then $S_i$ consists of the $a+B_{i-1}t$,
+$a\in S_{i-1}$, $t\in(\Z/\ell)^4$, that pass the test of Lemma~\ref{lem:stageA} at every selected
+prime whose $\ell$-component is affected, with the exponents of $B_i$. By
+Lemma~\ref{lem:stageA}, $S_i$ always contains the residues of all integral points of $D$.
+
+\begin{proposition}\label{prop:stageA}
+Let
+\[
+  B=2^8\cdot3^5\cdot5^3\cdot7^3\cdot11^2\cdot13^2\cdot17^2\cdot19^2\cdot23^2\cdot29\cdot31^2\cdot37^2
+  \cdot\prod_{41\le\ell\le199}\ell ,
+\]
+an integer of $99$ digits ($\log_{10}B=98.0818$). Then $j(\pi(D(\Z)))\subset W+\varphi(B\Z^4)$.
+\end{proposition}
+
+\begin{proof}[Computation]
+For each prime $\ell\le199$ let $b_{\max}(\ell)$ be the largest exponent with
+$\ell^{b_{\max}(\ell)}<2^{31}$ (so $b_{\max}(2)=30$, $b_{\max}(3)=19$, \dots, $b_{\max}(199)=4$). We
+used the $848$ primes $q\le10^5$, $q\notin\{2,5,29,1009\}$, for which
+$\prod_{\ell\le199}\#\bigl(G_{q,\ell}/\ell^{b_{\max}(\ell)}G_{q,\ell}\bigr)\ge5q$; together they have
+$15.3\cdot10^6$ allowed classes. A test at a lower exponent $b\le b_{\max}(\ell)$ uses the projection
+of the stored classes. After the lifts
+$2\to2^2$, $3$, $3^2$, $5$, $7$, $29$ the sets $S_i$ have $64,213,327,796,15,12$ elements; from
+$B_6=2^2\cdot3^2\cdot5\cdot7\cdot29=36540$ on, $S_i$ is exactly $W\bmod B_i$, through lift
+$67$, where $B_{67}=B$.
+\end{proof}
+
+\subsection{Stage B}
+Stage~B shrinks $B\Z^4$ to a lattice of much larger index. We use \cite[Lemma~11.1]{BMSST} for
+$D(\Z)$ and the test sets $\mathcal{A}_q$.
+
+\begin{lemma}\label{lem:11.1}
+Let $L\subset\Z^4$ be a subgroup with $j(\pi(D(\Z)))\subset W+\varphi(L)$. Let
+$q\notin\{2,5,29,1009\}$ and $H=\varphi_q(L)\subset J(\F_q)$, and suppose that
+$\tilde w+h\notin\mathcal{A}_q$ for all $w\in W$ and $h\in H\setminus\{0\}$. Put
+$L''=\ker(\varphi_q|_L)$. Then $j(\pi(D(\Z)))\subset W+\varphi(L'')$ and $[L:L'']=\#H$.
+\end{lemma}
+
+\begin{proof}
+Let $(x,y)\in D(\Z)$ and $P=\pi(x,y)$. Write $j(P)=w+\varphi(l)$ with $w\in W$, $l\in L$, and put
+$h=\varphi_q(l)\in H$. Reducing modulo $q$ gives $\widetilde{j(P)}=\tilde w+h$, and
+$\widetilde{j(P)}\in\mathcal{A}_q$ by Lemma~\ref{lem:Aq}. By hypothesis $h=0$, so $l\in L''$ and
+$j(P)\in W+\varphi(L'')$. Finally, $\varphi_q|_L:L\to H$ is onto, so $[L:L'']=\#H$.
+\end{proof}
+
+In practice $H$ is enumerated from the images $\varphi_q(b_1),\dots,\varphi_q(b_4)$ of a basis
+of $L$ (coefficients reduced modulo $m_q$, after checking $m_q\tilde D_k=0$), together with the
+triangular relations, which describe $L''$ as the image of a sublattice of $\Z^4$ of index
+$\#H$. Primes are selected when $\#H>1$ and $12(\#H-1)\le4q$, a variant of criteria I--III of
+\cite[\S11]{BMSST}; the selection plays no role in correctness. Primes were preselected in batches
+of $1000$ against the same lattice, and then each preselected prime was retested from scratch on
+the current lattice.
+
+\begin{proposition}\label{prop:stageB}
+There is a lattice $L\subset B\Z^4$ with $j(\pi(D(\Z)))\subset W+\varphi(L)$ and
+$[\Z^4:L]=10^{1087.640}$.
+\end{proposition}
+
+\begin{proof}[Computation]
+Start with $L_0=B\Z^4$, of index $B^4=10^{392.327}$. Of the $4000$ primes
+$200<q\le38329$, $q\ne1009$, $3474$ had $\#H$ too large, $121$ had $\#H=1$, $161$ failed the
+hypothesis of Lemma~\ref{lem:11.1}, and $244$ passed the preselection. For one of them
+($q=27337$) the test was no longer passed on the lattice current at that point, and it was
+skipped. The other $243$ were applied; they raise the index to $10^{1087.640}$. The first step is
+$q=823$ with $\#H=11$ and the last is $q=38183$ with $\#H=307$; the largest groups are
+$\#H=11783$ at $q=35809$ and $\#H=10607$ at $q=33181$.
+\end{proof}
+
+\section{The lattice minimum and the proof of
+\texorpdfstring{Theorem~\ref{thm:main}}{Theorem 1.1}}\label{sec:stagec}
+
+\begin{lemma}[{\cite[Lemma~12.1]{BMSST}}]\label{lem:12.1}
+Let $L\subset\Z^4$ be a lattice with $j(\pi(D(\Z)))\subset W+\varphi(L)$. Let $\mu_1\le h-\hh$ on
+$J(\Q)$, $\mu_2\ge\max_{w\in W}\sqrt{\hh(w)}$, and $\mu_3\le\sqrt{\lambda_{\min}}$, where
+$\lambda_{\min}$ is the smallest eigenvalue of the height pairing matrix $M$ of $D_1,\dots,D_4$. Let
+$m(L)$ be the Euclidean length of a shortest nonzero vector of $L$, and suppose $\mu_3m(L)\ge\mu_2$.
+Then for $(x,y)\in D(\Z)$, either $j(\pi(x,y))\in W$ or
+$h\bigl(j(\pi(x,y))\bigr)\ge(\mu_3m(L)-\mu_2)^2+\mu_1$.
+\end{lemma}
+
+\begin{proof}
+If $j(P)=w+\varphi(l)$ with $l\in L\setminus\{0\}$, then
+$\hh(\varphi(l))=lMl^t\ge\mu_3^2\|l\|^2\ge\mu_3^2m(L)^2$. Since $\sqrt{\hh}$ is a norm on
+$J(\Q)\otimes\R$, $\sqrt{\hh(j(P))}\ge\mu_3m(L)-\mu_2\ge0$, and $h\ge\hh+\mu_1$.
+\end{proof}
+
+Computed from the Magma data of Sections~\ref{sec:heights} and \ref{sec:magma} in the basis
+$D_1,\dots,D_4$ (the basis of the sieve), the constants are
+\[
+  \mu_1=-9.069,\qquad \mu_2=1.87633,\qquad \mu_3=0.39834,
+\]
+rounded in the safe direction from $-9.06879$, $1.8763213=\sqrt{\hh((35,6875)-\infty)}$ and
+$0.3983422=\sqrt{0.1586765}$.
+
+\begin{lemma}\label{lem:GS}
+Let $b_1,\dots,b_n$ be any basis of a lattice $L$ and $b_1^*,\dots,b_n^*$ its Gram--Schmidt
+orthogonalisation. Then $m(L)\ge\min_i\|b_i^*\|$.
+\end{lemma}
+
+\begin{proof}
+If $v=\sum c_ib_i\ne0$ and $k$ is the largest index with $c_k\ne0$, then the component of $v$
+along $b_k^*$ is $c_kb_k^*$, so $\|v\|\ge|c_k|\,\|b_k^*\|\ge\|b_k^*\|$.
+\end{proof}
+
+\begin{proposition}\label{prop:min}
+For the lattice $L$ of Proposition~\ref{prop:stageB}, $m(L)=\|b_1\|\approx3.549269\cdot10^{271}$, where
+$b_1$ is the first vector of an LLL-reduced basis.
+\end{proposition}
+
+\begin{proof}[Computation]
+After LLL reduction \cite{LLL} (PARI \texttt{qflll}, with a unimodular transformation) the
+squared lengths $\|b_i^*\|^2=d_i/d_{i-1}$, with $d_i$ the leading principal minors of the Gram
+matrix, were computed as exact rationals. The lengths are
+$\|b_i^*\|=3.5493\cdot10^{271},\ 7.8967\cdot10^{271},\ 8.2911\cdot10^{271},\ 1.8782\cdot10^{272}$.
+So $m(L)\ge\|b_1^*\|=\|b_1\|$, and equality holds. The integer $\|b_1\|^2$ has $544$ digits; its
+leading digits and a hash of the lattice basis are in Appendix~\ref{app:data}. In exact rational
+arithmetic, $\min_i\|b_i^*\|^2>(1.0033\cdot10^{267})^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $(x,y)\in D(\Z)$ and $P=\pi(x,y)=(X,Y)$. Suppose $j(P)\notin W$. Then $X\ne0$, because the
+points with $X=0$ are $(0,\pm125)$, whose images $\pm e_3$ lie in $W$. By \eqref{eq:hX},
+Lemma~\ref{lem:12.1} and Proposition~\ref{prop:min},
+\[
+  2\log|X|=h(j(P))\ge(\mu_3m(L)-\mu_2)^2+\mu_1\ge1.9988\cdot10^{542},
+\]
+whereas Proposition~\ref{prop:baker} gives $2\log|X|\le1.5971\cdot10^{533}$. (A contradiction
+already follows from $m(L)>(\sqrt{2\cdot7.9855\cdot10^{532}-\mu_1}+\mu_2)/\mu_3=1.00326\cdot10^{267}$;
+the margin is a factor $3.5\cdot10^4$ in $m(L)$.) Hence $j(P)\in W$. Since $j$ is injective on
+$C(\Q)$, $P$ is one of the $12$ points of Lemma~\ref{lem:intpts}, and $(x,y)$ is one of the $24$
+points in the fibres.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:main}]
+$\binom{n}{4}=\binom{m}{5}$ is equivalent to $(n,m)\in D(\Z)$. Among the $24$ points only $(4,5)$
+and $(9,9)$ have $n\ge4$, $m\ge5$; neither has $n\ge8$ and $m\ge10$.
+\end{proof}
+
+\section{Independent checks}\label{sec:verification}
+
+All checks below were run; the scripts and logs are in the supplementary material.
+
+\subsection*{Arithmetic in \texorpdfstring{$J(\F_q)$}{J(F\_q)}}
+The sieve program implements Cantor's algorithm \cite{Cantor} in Mumford representation and
+computes $\#J(\F_q)$ from $a_1$ (point counting) and $a_2$ (baby-step giant-step over the Weil range,
+confirmed on the quadratic twist). On $50$ primes (the $30$ good primes $3\le q\le137$ and $20$
+primes in $[10259,18413]$)
+its values of $a_1$, $a_2$, $\#J(\F_q)$, $3D_1+5D_2-7D_3+11D_4$ and $2(D_1+D_2)$ coincide with
+PARI's \texttt{hyperellcharpoly} and an independent Cantor implementation in GP. $\#J(\F_q)$ also
+agrees at $q=100003,199999,499979$. At every prime used, the program asserts $m_q\tilde D_k=0$ and
+$\sum_kw_k\tilde D_k=\bar P-\infty$ for the $12$ points of $W$.
+
+\subsection*{Stage A}
+\begin{itemize}
+\item $33$ random rejections were reproved from scratch in GP (its own Cantor arithmetic and
+\texttt{hyperellcharpoly}); the residues of the $12$ points of $W$ pass every prime (consistency
+tests below).
+\item A rerun with a self-check of the class map at all $848$ primes gave byte-identical output.
+\item A second implementation, written separately and sharing no code with ours (see the
+statement on the use of AI tools), computed the complete tables of allowed classes at
+$q=3,563,599,823,1733$ in GP and found them identical; from the main program's tables (checked at
+these five primes) it reproduced the first six lifts in Python; and it includes a new Rust program,
+with its own prime selection ($817$ primes) and
+group orders from Magma for all $9588$ good $q\le10^5$. It reproduces $S_i=W\bmod B_i$ from lift
+$6$ to lift $67$ and the same $B$.
+\item The same Rust program, started from all $16$ cosets modulo $2$, gives $148$, $444$,
+$563$, $1292$, $16$
+residues after the first five lifts and exactly $W\bmod B_i$ from lift $6$ on. So Stage~A does not
+need Proposition~\ref{prop:cosets}.
+\end{itemize}
+
+\subsection*{Stage B}
+All $243$ steps were reverified in GP, with its own Cantor arithmetic and with $m_q$ from
+\texttt{hyperellcharpoly}. It checks $m_q\tilde D_k=0$; $H=\varphi_q(L_{i-1})$ by closure, with the
+logged order; no $\tilde w+h\in\mathcal{A}_q$
+for $h\in H\setminus\{0\}$; $\varphi_q(L_i)=0$; $L_i\subset L_{i-1}$; and
+$[L_{i-1}:L_i]=\#H$. The second implementation repeated all $243$ steps with separate GP code,
+starting from $B\Z^4$ and comparing Hermite normal forms with the logged lattices, and checked
+$10$ steps, including the two largest $H$, with Magma's \texttt{AbelianGroup}. The same code finds
+violations of the hypothesis of Lemma~\ref{lem:11.1} at unused primes ($q=223,227,257$), so the
+test is not vacuous.
+
+\subsection*{The lattice minimum}
+The value of $m(L)$ was recomputed independently (exact Gram--Schmidt by explicit projections,
+checked against $\prod\|b_i^*\|^2=\det(L)^2$) and by exact enumeration (\texttt{qfminim}, a
+Fincke--Pohst enumeration \cite{FinckePohst}), which gives $m(L)=\|b_1\|$. Every basis vector is
+divisible by $B$, so $L\subset B\Z^4$, and
+$[B\Z^4:L]=10^{695.313}$.
+
+\subsection*{Consistency tests}
+\begin{itemize}
+\item \emph{No square condition.} Without the condition of Lemma~\ref{lem:Aq}, all $18$ known affine
+rational points of $C$ pass every one of $510$ primes. (This test omits $q=3$: the points
+$(-31/4,\cdot)$ and $(100/9,\cdot)$ have denominators $4$ and $9$, so they do not reduce to affine
+points modulo $3$. The other runs use $q=3$ as well, hence $511$ primes.) So a sieve with only the
+points of $D$ in $W$ cannot close on $C$; the square condition removes the $6$ points that do not
+lift to $D$. With the condition, each of the $12$ points of $W$ passes all $511$ primes, and each of
+the other $6$ points is rejected by $225$--$243$ primes, always at primes where its own reduction
+violates the condition.
+\item \emph{Stage A on $C$.} The independent program without the square condition, started from
+all $16$ cosets and with $W$ the $18$ known points, keeps all $18$ and ends with exactly their
+$18$ residues from lift $8$ to lift $67$.
+\item \emph{Twisted condition.} Replacing the condition by ``$-15(4Y/125+5)$ is a square'', the
+point $(15,-625)$ passes all $511$ primes; Stage~A closes on its residue alone, and Stage~B from
+there reaches index $10^{428.8}$ with $127$ primes.
+\end{itemize}
+
+\subsection*{Direct search}
+A search over all integers $y$ with $|y|\le10^6$, solving exactly for $x$, finds precisely the $24$
+points of Theorem~\ref{thm:main}. Since a solution with $|x|\le10^6$ has $|y|<87058$, this covers the
+box $|x|,|y|\le10^6$.
+
+\section{Remarks}\label{sec:remarks}
+
+\subsection{Chabauty on the genus-6 curve}
+Since $\operatorname{rank}J(\Q)=4>2$, the Chabauty--Coleman method \cite{Coleman} does not apply to
+$C$. On $D$ it would apply directly if $\operatorname{rank}J(D)(\Q)<6$, and through the Prym variety
+$P$ if $\operatorname{rank}P(\Q)<\dim P=4$. Neither is the case.
+
+\begin{proposition}\label{prop:prym}
+$\operatorname{rank}P(\Q)\ge5$. Hence $\operatorname{rank}J(D)(\Q)\ge9>6=g(D)$.
+\end{proposition}
+
+\begin{proof}[Computation]
+Consider the $12$ classes $g_Q=Q-\iota Q$ for $Q=(0,b),(1,b)$, $b=0,\dots,4$, $(4,5)$ and $(9,9)$; they
+lie in $\ker(1+\iota)$, in which $P(\Q)$ has finite index. Magma's \texttt{ClassGroup} of the
+function field of $D$ over $\F_p$ gives $\#J(D)(\F_7)=5^2\cdot17\cdot23\cdot107$ and
+$\#J(D)(\F_{11})=2^2\cdot3\cdot7\cdot89\cdot1033$, which are coprime, so $J(D)(\Q)$ is torsion-free.
+At $p=7,11,13,17,19$ the reduction of $D$ is geometrically integral of genus $6$ (Magma), so $D$ has
+good reduction there, in the sense of genus-preserving reduction \cite{Deuring}; the bad primes are among
+$2,3,5,29,37,47,1009,15083$. Let $H_p$ be the subgroup generated by the
+reductions of the $g_Q$. Then $H_p/2H_p\cong\F_2^{0},\F_2,\F_2,\F_2^2,\F_2^2$, and the images of the
+$12$ classes in $\bigoplus_pH_p/2H_p$ span a space of dimension $5$. Since $\langle g_Q\rangle$
+surjects onto each $H_p$ and is torsion-free, its rank is at least $5$.
+\end{proof}
+
+So classical Chabauty--Coleman applies neither to $C$ nor to $D$, and it does not apply through $P$
+either, unless $P$ splits off a factor of small rank, which we have not excluded. Refined methods
+(elliptic Chabauty, \'etale descent, Chabauty on restrictions of scalars, quadratic Chabauty) are not
+ruled out by these ranks. The divisors of $x/(x-3)$ and $(x-1)/(x-2)$ give two relations among the
+$g_Q$, so these classes have rank at most $10$.
+
+\subsection{Ranks generated by trivial points}
+The Mordell--Weil group $J(\Q)$ is generated by images of trivial points of $D$: the basis
+$D_1,\dots,D_4$ comes from the points $(0,y)$, $0\le y\le3$. For other pairs $(k,l)$ the trivial
+points also span groups of large rank (Table~\ref{tab:trivial}), and part of this has a
+structural explanation. The curve
+$D_{k,l}:\ l!\,x(x-1)\cdots(x-k+1)=k!\,y(y-1)\cdots(y-l+1)$ is the fibre at $c_0=k!/l!$ of the pencil
+$f(x)=c\,g(y)$, $f=x(x-1)\cdots(x-k+1)$, $g=y(y-1)\cdots(y-l+1)$, whose base points include the grid
+$Z=\{0,\dots,k-1\}\times\{0,\dots,l-1\}$.
+
+Ulmer--Zarhin \cite[Thm.~4.3]{UZ} (see also Ulmer \cite[Thm.~6.4]{Ulmer}, and Berger \cite{Berger}
+for the construction) give, for polynomials $f,g$ of degrees $k,l$ with simple roots, a formula for
+the rank of the Jacobian of $f(x)=t\,g(y)$ over $\overline{\Q}(t^{1/d})$. For $d=1$ the term
+involving homomorphisms vanishes (the curves $z=f(x)$, $w=g(y)$ are rational), and the formula
+reads $(k-1)(l-1)-c_1$, where $c_1$ counts the extra components of the fibres over $t\ne0,\infty$.
+If $f-c\,g$ is irreducible for every $c\ne0$, which holds when $\gcd(k,l)=1$ (the Newton polygon is
+indecomposable), then $c_1=0$ and the rank over $\overline{\Q}(t)$ is $(k-1)(l-1)=2g$. That the
+grid points generate this group is not part of the statement of these theorems; it follows from the
+Shioda--Tate description of the Mordell--Weil group in their proofs, where the classes of the
+exceptional curves over the base points generate $\mathrm{NS}$ modulo the trivial lattice.
+Specialising at $c_0$, the span of $Z$ on $D_{k,l}$ has rank $2g-\delta(k,l)$, where $\delta(k,l)$
+is the rank of the kernel of specialisation. For $(4,5)$, $2g=12$, and the points of $Z$ alone span
+a group of rank at least $9$ (rank $4$ in $J$, the full $J(\Q)$, and at least $5$ in the Prym
+part), so $\delta(4,5)\le3$.
+
+Table~\ref{tab:trivial} gives lower bounds for the rank of the span of the trivial points (the grid
+$Z$ together with the few points of value $\pm1$ and $\pm\binom{k+l}{k}$) on $D_{k,l}$ for the $11$
+pairs with $2\le k<l\le7$ and $g\le7$, computed from reductions modulo several primes (Magma class
+groups) and, on genus-$1$ and genus-$2$ quotients, from exact canonical heights. In each case the
+rank is at least $g$, so classical Chabauty--Coleman does not apply to $D_{k,l}$; it also fails on
+the quotient factors that were computed. On each quotient factor the span of $Z$ has rank at most
+the generic rank of the pencil on that factor. Where the lower bounds stay below this, the reason
+is structural only on the factor $37a1$ of $(3,4)$, an elliptic curve of rank $1$; in the other
+cases the lower bounds are limited by the number of primes that could be used. These are
+computations for $11$ pairs, not a theorem: we do not know a proof that $\delta(k,l)\le g$ in
+general.
+
+\begin{table}[ht]
+\caption{Rank of the span of the trivial points on $D_{k,l}$ (lower bounds unless marked $=$).}
+\label{tab:trivial}
+\begin{tabular}{lccccccccccc}
+\toprule
+$(k,l)$ & $(2,3)$ & $(2,4)$ & $(2,5)$ & $(2,6)$ & $(2,7)$ & $(3,4)$ & $(3,5)$ & $(3,6)$ & $(3,7)$ & $(4,5)$ & $(4,6)$\\
+$g$ & $1$ & $1$ & $2$ & $2$ & $3$ & $3$ & $4$ & $4$ & $6$ & $6$ & $7$\\
+rank & $=2$ & $=2$ & $=6$ & $=5$ & $8$ & $5$ & $9$ & $11$ & $12$ & $9$ & $17$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For $(2,5)$ the value $6$ is the rank of the Jacobian found in \cite{BMSST}. These lower bounds do
+not exclude quadratic Chabauty for rational points, which needs $r<g+\rho-1$ with $\rho$ the
+Picard number of $J(D)$, nor methods that work on covers or over number fields. Methods that do
+not depend on the rank also remain: elliptic logarithms on genus-$1$ quotients, and the method of
+\cite{BMSST} on hyperelliptic quotients on which integral points stay integral. The latter is
+available when $k=2$, or when $k=4$ or $l=4$, via the substitution $u=(x-3/2)^2-5/4$; the present
+paper is the case $(4,5)$.
+
+\appendix
+\section{Data for checking the proof}\label{app:data}
+
+\subsection*{The values $\kappa_c$}
+Table~\ref{tab:kappa} lists the $16$ reduced representatives $\kappa_c$ used in
+Proposition~\ref{prop:baker}, as polynomials in $\alpha$. Each lies in $\mathcal{O}_K$ and in the
+class of $\prod_i(X_i-\alpha)^{c_i}$ in $K^*/K^{*2}$. For example
+$\kappa_{(0,0,1,0)}=(\alpha^4-125\alpha^2+2500)/625=-25/\alpha$ and
+$\kappa_{(0,0,0,1)}=(\alpha^4+5\alpha^3-100\alpha^2-500\alpha)/625=25/(5-\alpha)$, because
+$F(\alpha)-15625=\alpha(\alpha^2-25)(\alpha^2-100)$. Since every $\kappa_c$ is integral, its
+absolute height is $h(\kappa)=\frac15\sum_{j}\log\max(1,|\kappa^{(j)}|)$ over the five complex
+embeddings.
+
+\begin{table}[ht]
+\caption{The reduced representatives $\kappa_c$, with $c=(c_1,c_2,c_3,c_4)$.}\label{tab:kappa}
+\small
+\begin{tabular}{llcc}
+\toprule
+$c$ & $\kappa_c$ & $|N\kappa_c|$ & $h(\kappa_c)$\\
+\midrule
+$(0,0,0,0)$ & $1$ & $1$ & $0$\\
+$(0,0,0,1)$ & $(\alpha^4+5\alpha^3-100\alpha^2-500\alpha)/625$ & $5^4$ & $1.28755$\\
+$(0,0,1,0)$ & $(\alpha^4-125\alpha^2+2500)/625$ & $5^4$ & $1.28755$\\
+$(0,0,1,1)$ & $(\alpha^2-5\alpha)/25$ & $5^2$ & $0.64378$\\
+$(0,1,0,0)$ & $(\alpha^4-5\alpha^3-100\alpha^2+500\alpha)/625$ & $5^4$ & $1.28755$\\
+$(0,1,0,1)$ & $(\alpha^2-25)/25$ & $5^2$ & $0.64378$\\
+$(0,1,1,0)$ & $(\alpha^2+5\alpha)/25$ & $5^2$ & $0.79012$\\
+$(0,1,1,1)$ & $(\alpha^2-100)/25$ & $5^2$ & $0.73361$\\
+$(1,0,0,0)$ & $(\alpha^4-10\alpha^3-25\alpha^2+250\alpha)/625$ & $5^4$ & $1.28755$\\
+$(1,0,0,1)$ & $(\alpha^2+5\alpha-50)/25$ & $5^2$ & $0.78870$\\
+$(1,0,1,0)$ & $(\alpha^2+10\alpha)/25$ & $5^2$ & $0.86498$\\
+$(1,0,1,1)$ & $(\alpha^2-5\alpha-50)/25$ & $5^2$ & $0.64378$\\
+$(1,1,0,0)$ & $(\alpha^2+15\alpha+50)/25$ & $5^2$ & $0.98983$\\
+$(1,1,0,1)$ & $(\alpha^2-10\alpha)/25$ & $5^2$ & $0.78996$\\
+$(1,1,1,0)$ & $(\alpha^2-15\alpha+50)/25$ & $5^2$ & $1.13021$\\
+$(1,1,1,1)$ & $(\alpha^4+10\alpha^3-25\alpha^2-250\alpha)/625$ & $5^4$ & $1.28755$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Intermediate constants of the Baker bound}
+Table~\ref{tab:bakerconst} gives the quantities of Theorem~\ref{thm:BMSST3} for the worst cosets
+(any of the five with $|N\kappa|=5^4$; they give identical values) in the case
+$[K_i:\Q]=40$, which dominates the case $[K_i:\Q]=20$. Here $h(\alpha)=1.93133$ and
+$\log N=2\log\bigl(5^{16}\cdot5^{20}\cdot29^2\cdot1009\bigr)=143.1821$.
+
+\begin{table}[ht]
+\caption{Theorem~\ref{thm:BMSST3} for $\kappa=\kappa_{(0,0,0,1)}$, $[K_i:\Q]=40$.}\label{tab:bakerconst}
+\small
+\begin{tabular}{llll}
+\toprule
+$d=[K_i:\Q]$ & $40$ & $r$ & $19$\\
+$[\mathbb{L}:\Q]$ (bound) & $240$ & roots of unity in $K_i$ (bound) & $150$\\
+$D_{K_i}$ (bound) & $3.6330\cdot10^{111}$ & $R$ (Landau) & $1.01651\cdot10^{78}$\\
+$c_1^*$ & $2.0536\cdot10^{-2}$ & $c_2^*$ & $2.2398\cdot10^{62}$\\
+$c_3^*$ & $5.0961\cdot10^{30}$ & $c_4^*$ & $3.8730\cdot10^{33}$\\
+$c_5^*$ & $2.9830\cdot10^{60}$ & $h(\kappa)$ & $1.28755$\\
+$H^*$ & $3.03228\cdot10^{138}$ & $C(\mathbb{L},2r+1)$ & $2.3807\cdot10^{78}$\\
+$\partial_{\mathbb{L}/\mathbb{L}}$ & $100840.08$ & $\max_i\partial_{\mathbb{L}/K_i}$ & $11344.94$\\
+$A_1^*$ & $7.67131\cdot10^{528}$ & $A_2^*$ & $6.29069\cdot10^{530}$\\
+bound for $\log|x|$ & $7.98547\cdot10^{532}$ & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Certificates}
+The final lattice $L$ is given by four integer basis vectors, each divisible by $B$. Its first
+LLL-reduced vector satisfies
+\[
+  \|b_1\|^2=1259731266835812735581411858003219068\ldots976000000\quad(544\text{ digits}).
+\]
+SHA-256 checksums of the certificate files in the supplementary material, also at
+\url{https://github.com/razeghi71/pair45-certificates}:
+{\small
+\begin{itemize}
+\item \texttt{sieve/certificates/final\_lattice.txt} (basis of $L$):\\
+\texttt{1de001affee603be6822afd280fa30678d286ec2f10f29b9d2ba25663b835080};
+\item \texttt{sieve/certificates/B.txt} (the integer $B$):\\
+\texttt{18a6e3bb357bee766e90994e5f8558608fe0369b0d1d21362988597c63cfa78c};
+\item \texttt{sieve/certificates/stage\_a\_residues.txt} (the residues modulo $B$):\\
+\texttt{1813e140d20170de0b015055de41652a67ceaf41d7855273b810de68ce17203b};
+\item \texttt{sieve/certificates/stage\_b\_trace.txt} (the $243$ lattices of Stage~B):\\
+\texttt{9587824436f1d2031bdacb718ba3f64bc9bfe455d5e5eb63c4ebcff200985e1e}.
+\end{itemize}}
+
+\section*{Use of AI tools}
+The computer programs, the computations and the first draft of this paper were produced with the
+AI system Claude (Anthropic) under the author's direction. The independent checks (the
+descent-free rank check in Section~\ref{sec:mw} and the checks of Section~\ref{sec:verification})
+were carried out by separately instructed instances of the same system, working only from the paper
+and the cited sources: the rank lower bound with separate Cantor arithmetic in Python and GP, the
+sieve by a second implementation sharing no code with the first, and the lattice
+minimum by exact recomputation. No human specialist has yet checked the mathematics. All code,
+logs and certificates are released with the paper so that every step can be rerun. The author
+takes full responsibility for the content.
+
+\begin{thebibliography}{99}
+
+\bibitem{Avanesov}
+\`E.~T. Avanesov, \emph{Solution of a problem on figurate numbers} (Russian), Acta Arith.\ 12
+(1966/67), 409--420.
+
+\bibitem{Berger}
+L.~Berger, \emph{Towers of surfaces dominated by products of curves and elliptic curves of large
+rank over function fields}, J. Number Theory 128 (2008), 3013--3030.
+
+\bibitem{BST}
+F.~Beukers, T.~N. Shorey and R.~Tijdeman, \emph{Irreducibility of polynomials and arithmetic
+progressions with equal products of terms}, in: Number Theory in Progress, de Gruyter, Berlin, 1999,
+11--26.
+
+\bibitem{BBdW}
+A.~Blokhuis, A.~Brouwer and B.~de Weger, \emph{Binomial collisions and near collisions},
+Integers 17 (2017), A64; arXiv:1707.06893.
+
+\bibitem{CasselsFlynn}
+J.~W.~S. Cassels and E.~V. Flynn, \emph{Prolegomena to a Middlebrow Arithmetic of Curves of
+Genus~2}, London Math.\ Soc.\ Lecture Note Ser.\ 230, Cambridge University Press, 1996.
+
+\bibitem{Magma}
+W.~Bosma, J.~Cannon and C.~Playoust, \emph{The Magma algebra system I: the user language},
+J. Symbolic Comput.\ 24 (1997), 235--265.
+
+\bibitem{BruinStoll}
+N.~Bruin and M.~Stoll, \emph{The Mordell--Weil sieve: proving non-existence of rational points on
+curves}, LMS J. Comput.\ Math.\ 13 (2010), 272--306.
+
+\bibitem{BMSST}
+Y.~Bugeaud, M.~Mignotte, S.~Siksek, M.~Stoll and Sz.~Tengely, \emph{Integral points on
+hyperelliptic curves}, Algebra Number Theory 2 (2008), 859--885; arXiv:0801.4459. Theorem and
+lemma numbers refer to the journal version; its Theorem~9.2 is Theorem~3 of the arXiv version.
+
+\bibitem{Cantor}
+D.~G. Cantor, \emph{Computing in the Jacobian of a hyperelliptic curve}, Math.\ Comp.\ 48 (1987),
+95--101.
+
+\bibitem{Coleman}
+R.~F. Coleman, \emph{Effective Chabauty}, Duke Math.\ J. 52 (1985), 765--770.
+
+\bibitem{deWeger96}
+B.~M.~M. de Weger, \emph{A binomial Diophantine equation}, Quart.\ J. Math.\ Oxford Ser.\ (2) 47
+(1996), 221--231.
+
+\bibitem{deWeger97}
+B.~M.~M. de Weger, \emph{Equal binomial coefficients: some elementary considerations},
+J. Number Theory 63 (1997), 373--386.
+
+\bibitem{Deuring}
+M.~Deuring, \emph{Reduktion algebraischer Funktionenk\"orper nach Primdivisoren des
+Konstantenk\"orpers}, Math.\ Z. 47 (1942), 643--654.
+
+\bibitem{EvertseTijdeman}
+\emph{Some open problems about Diophantine equations}, problem list of the Lorentz Center
+workshops on Diophantine equations, Leiden, May 2007, collected by J.-H.~Evertse and
+R.~Tijdeman (as cited in \cite{BMSST}); problems~1--2 posed by M.~Bennett, N.~Bruin, Y.~Bugeaud
+and S.~Siksek, \url{https://www.math.leidenuniv.nl/~evertse/07-workshop-problems.pdf}.
+
+\bibitem{FinckePohst}
+U.~Fincke and M.~Pohst, \emph{Improved methods for calculating vectors of short length in a
+lattice, including a complexity analysis}, Math.\ Comp.\ 44 (1985), 463--471.
+
+\bibitem{Flynn}
+E.~V. Flynn, \emph{The group law on the Jacobian of a curve of genus $2$}, J. Reine Angew.\ Math.\
+439 (1993), 45--69.
+
+\bibitem{GKTU}
+H.~R. Gallegos-Ruiz, N.~Katsipis, Sz.~Tengely and M.~Ulas, \emph{On the Diophantine equation
+$\binom{n}{k}=\binom{m}{l}+d$}, J. Number Theory 208 (2020), 418--440; arXiv:1904.11369.
+
+\bibitem{Katz}
+N.~M. Katz, \emph{Galois properties of torsion points on abelian varieties}, Invent.\ Math.\ 62
+(1981), 481--502.
+
+\bibitem{KresoTichy}
+D.~Kreso and R.~F. Tichy, \emph{Diophantine equations in separated variables}, Period.\ Math.\
+Hungar.\ 76 (2018), 47--67.
+
+\bibitem{Landau}
+E.~Landau, \emph{Verallgemeinerung eines P\'olyaschen Satzes auf algebraische Zahlk\"orper},
+Nachr.\ Ges.\ Wiss.\ G\"ottingen, Math.-Phys.\ Kl.\ (1918), 478--488.
+
+\bibitem{LLL}
+A.~K. Lenstra, H.~W. Lenstra and L.~Lov\'asz, \emph{Factoring polynomials with rational
+coefficients}, Math.\ Ann.\ 261 (1982), 515--534.
+
+\bibitem{Lind68}
+D.~A. Lind, \emph{The quadratic field $\Q(\sqrt5)$ and a certain Diophantine equation},
+Fibonacci Quart.\ 6 (1968), 86--93.
+
+\bibitem{MRSTT}
+K.~Matom\"aki, M.~Radziwi\l{}\l{}, X.~Shao, T.~Tao and J.~Ter\"av\"ainen, \emph{Singmaster's
+conjecture in the interior of Pascal's triangle}, Q. J. Math.\ 73 (2022), 1137--1177.
+
+\bibitem{Matveev}
+E.~M. Matveev, \emph{An explicit lower bound for a homogeneous rational linear form in the logarithms
+of algebraic numbers.~II}, Izv.\ Math.\ 64 (2000), 1217--1269.
+
+\bibitem{Mordell}
+L.~J. Mordell, \emph{On the integer solutions of $y(y+1)=x(x+1)(x+2)$}, Pacific J. Math.\ 13
+(1963), 1347--1351.
+
+\bibitem{MullerStoll}
+J.~S. M\"uller and M.~Stoll, \emph{Canonical heights on genus-$2$ Jacobians}, Algebra Number
+Theory 10 (2016), 2153--2234.
+
+\bibitem{MullerStollErr}
+J.~S. M\"uller and M.~Stoll, \emph{Erratum: Canonical heights on genus-$2$ Jacobians}, Algebra
+Number Theory (2023), \url{https://msp.org/ant/2016/10-10/ant-v10-n10-x05-Errata-g2heights-ANT.pdf}.
+
+\bibitem{PARI}
+The PARI Group, \emph{PARI/GP version 2.19.1}, Universit\'e de Bordeaux, 2026,
+\url{https://pari.math.u-bordeaux.fr/}.
+
+\bibitem{Pinter}
+\'A.~Pint\'er, \emph{A note on the Diophantine equation $\binom{x}{4}=\binom{y}{2}$}, Publ.\ Math.\
+Debrecen 47 (1995), 411--415.
+
+\bibitem{Schaefer}
+E.~F. Schaefer, \emph{$2$-descent on the Jacobians of hyperelliptic curves}, J. Number Theory 51
+(1995), 219--232.
+
+\bibitem{Siegel}
+C.~L. Siegel, \emph{\"Uber einige Anwendungen diophantischer Approximationen}, Abh.\ Preu\ss.\
+Akad.\ Wiss., Phys.-Math.\ Kl.\ (1929), Nr.~1.
+
+\bibitem{Singmaster71}
+D.~Singmaster, \emph{How often does an integer occur as a binomial coefficient?}, Amer.\ Math.\
+Monthly 78 (1971), 385--386.
+
+\bibitem{Singmaster75}
+D.~Singmaster, \emph{Repeated binomial coefficients and Fibonacci numbers}, Fibonacci Quart.\ 13
+(1975), 295--298.
+
+\bibitem{Stoll99}
+M.~Stoll, \emph{On the height constant for curves of genus two}, Acta Arith.\ 90 (1999), 183--201.
+
+\bibitem{Stoll01}
+M.~Stoll, \emph{Implementing $2$-descent for Jacobians of hyperelliptic curves}, Acta Arith.\ 98
+(2001), 245--277.
+
+\bibitem{Stoll02}
+M.~Stoll, \emph{On the height constant for curves of genus two, II}, Acta Arith.\ 104 (2002),
+165--182.
+
+\bibitem{Stoll17}
+M.~Stoll, \emph{An explicit theory of heights for hyperelliptic Jacobians of genus three}, in:
+Algorithmic and Experimental Methods in Algebra, Geometry, and Number Theory, Springer, Cham,
+2017, 665--715; arXiv:1701.00772.
+
+\bibitem{SdW}
+R.~J. Stroeker and B.~M.~M. de Weger, \emph{Elliptic binomial Diophantine equations}, Math.\ Comp.\
+68 (1999), 1257--1281.
+
+\bibitem{Ulmer}
+D.~Ulmer, \emph{On Mordell--Weil groups of Jacobians over function fields}, J. Inst.\ Math.\
+Jussieu 12 (2013), 1--29; arXiv:1002.3310.
+
+\bibitem{UZ}
+D.~Ulmer and Yu.~G. Zarhin, \emph{Ranks of Jacobians in towers of function fields}, Math.\ Res.\
+Lett.\ 17 (2010), 637--645; arXiv:1002.3318.
+
+\bibitem{Voutier}
+P.~M. Voutier, \emph{An effective lower bound for the height of algebraic numbers}, Acta Arith.\ 74
+(1996), 81--95.
+
+\end{thebibliography}
+
+\end{document}

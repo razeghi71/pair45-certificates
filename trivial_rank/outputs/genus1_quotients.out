@@ -1,0 +1,17 @@
+// Output of genus1_quotients.m: Magma V2.29-10, online calculator, 2026-12-01.
+D(2,3): E = [ 0, 0, 1, -9, 20 ], cond 1611, tors []
+   rank<Z> = 2, rank<all trivial> = 2, MW rank bounds 2 2
+D(2,4): E = [ 0, 0, 0, -147, 610 ], cond 2736, tors [ 2 ]
+   rank<Z> = 2, rank<all trivial> = 2, MW rank bounds 2 2
+D(2,6)/t: E = [ 0, 1, 1, -58, 1294 ], cond 14475, tors []
+   rank<Z> = 2, rank<all trivial> = 2, MW rank bounds 2 2
+D(2,4)/st: E = [ 0, 0, 0, 213, 3130 ], cond 2736, tors [ 2 ]
+   rank<Z> = 2, rank<all trivial> = 2, MW rank bounds 2 2
+D(2,6)/st: E = [ 0, 1, 1, -84408, 11848844 ], cond 593475, tors []
+   rank<Z> = 3, rank<all trivial> = 3, MW rank bounds 3 3
+D(3,4)/t: E = [ 0, 0, 1, -1, 0 ], cond 37, tors []
+   rank<Z> = 1, rank<all trivial> = 1, MW rank bounds 1 1
+D(4,6)/<s,t>: E = [ 0, 0, 1, -525, 10156 ], cond 232425, tors []
+   rank<Z> = 2, rank<all trivial> = 3, MW rank bounds 3 3
+
+

@@ -1,0 +1,19 @@
+# control=c1 sqd=0 primes used=510
+-10/1 125/1 v=[1, 0, 0, 0]: accepted by 510 primes, rejected by 0 [], skipped 0, WRONG rejections (P̃ ∈ A_q) 0
+-5/1 125/1 v=[0, 1, 0, 0]: accepted by 510 primes, rejected by 0 [], skipped 0, WRONG rejections (P̃ ∈ A_q) 0
+0/1 125/1 v=[0, 0, 1, 0]: accepted by 510 primes, rejected by 0 [], skipped 0, WRONG rejections (P̃ ∈ A_q) 0
+5/1 125/1 v=[0, 0, 0, 1]: accepted by 510 primes, rejected by 0 [], skipped 0, WRONG rejections (P̃ ∈ A_q) 0
+-10/1 -125/1 v=[-1, 0, 0, 0]: accepted by 510 primes, rejected by 0 [], skipped 0, WRONG rejections (P̃ ∈ A_q) 0
+-5/1 -125/1 v=[0, -1, 0, 0]: accepted by 510 primes, rejected by 0 [], skipped 0, WRONG rejections (P̃ ∈ A_q) 0
+0/1 -125/1 v=[0, 0, -1, 0]: accepted by 510 primes, rejected by 0 [], skipped 0, WRONG rejections (P̃ ∈ A_q) 0
+5/1 -125/1 v=[0, 0, 0, -1]: accepted by 510 primes, rejected by 0 [], skipped 0, WRONG rejections (P̃ ∈ A_q) 0
+10/1 125/1 v=[-1, -1, -1, -1]: accepted by 510 primes, rejected by 0 [], skipped 0, WRONG rejections (P̃ ∈ A_q) 0
+10/1 -125/1 v=[1, 1, 1, 1]: accepted by 510 primes, rejected by 0 [], skipped 0, WRONG rejections (P̃ ∈ A_q) 0
+15/1 625/1 v=[1, 0, 2, 2]: accepted by 510 primes, rejected by 0 [], skipped 0, WRONG rejections (P̃ ∈ A_q) 0
+35/1 6875/1 v=[-1, 1, 1, -1]: accepted by 510 primes, rejected by 0 [], skipped 0, WRONG rejections (P̃ ∈ A_q) 0
+15/1 -625/1 v=[-1, 0, -2, -2]: accepted by 510 primes, rejected by 0 [], skipped 0, WRONG rejections (P̃ ∈ A_q) 0
+35/1 -6875/1 v=[1, -1, -1, 1]: accepted by 510 primes, rejected by 0 [], skipped 0, WRONG rejections (P̃ ∈ A_q) 0
+-31/4 5207/32 v=[2, 2, 4, 2]: accepted by 510 primes, rejected by 0 [], skipped 0, WRONG rejections (P̃ ∈ A_q) 0
+-31/4 -5207/32 v=[-2, -2, -4, -2]: accepted by 510 primes, rejected by 0 [], skipped 0, WRONG rejections (P̃ ∈ A_q) 0
+100/9 49375/243 v=[0, 2, 1, 2]: accepted by 510 primes, rejected by 0 [], skipped 0, WRONG rejections (P̃ ∈ A_q) 0
+100/9 -49375/243 v=[0, -2, -1, -2]: accepted by 510 primes, rejected by 0 [], skipped 0, WRONG rejections (P̃ ∈ A_q) 0

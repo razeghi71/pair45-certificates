@@ -1,0 +1,13 @@
+// Output of genus2_quotients.m: Magma V2.29-10, online calculator, 2026-12-01.
+D(2,5): genus 2, #J(Q)tors 1
+   rank<Z> = 4, rank<all trivial> = 6, RankBounds 6 6
+D(2,6): genus 2, #J(Q)tors 1
+   rank<Z> = 5, rank<all trivial> = 5, RankBounds 5 5
+D(4,5)/s: genus 2, #J(Q)tors 1
+   rank<Z> = 4, rank<all trivial> = 4, RankBounds 4 4
+D(4,6)/s: genus 2, #J(Q)tors 1
+   rank<Z> = 5, rank<all trivial> = 7, RankBounds 7 7
+D(3,5)/st: genus 2, #J(Q)tors 1
+   rank<Z> = 4, rank<all trivial> = 5, RankBounds 1 5
+
+

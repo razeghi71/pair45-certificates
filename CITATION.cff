@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use these certificates, please cite the paper and this archive."
+title: "Certificates for \"Columns 4 and 5 of Pascal's triangle meet only at 126\""
+authors:
+  - family-names: Razeghi
+    given-names: Mohammad
+    orcid: "https://orcid.org/0009-0005-1046-1155"
+license:
+  - MIT
+  - CC-BY-4.0
+repository-code: "https://github.com/razeghi71/pair45-certificates"

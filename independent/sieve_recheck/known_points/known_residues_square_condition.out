@@ -1,0 +1,12 @@
+[1, 0, 0, 0] -> u=x + 10 v=125  point (X,Y)=(-10,125)  on C: 1  t=4Y/125+5=9 issquare=1
+[-1, 0, 0, 0] -> u=x + 10 v=-125  point (X,Y)=(-10,-125)  on C: 1  t=4Y/125+5=1 issquare=1
+[0, 1, 0, 0] -> u=x + 5 v=125  point (X,Y)=(-5,125)  on C: 1  t=4Y/125+5=9 issquare=1
+[0, -1, 0, 0] -> u=x + 5 v=-125  point (X,Y)=(-5,-125)  on C: 1  t=4Y/125+5=1 issquare=1
+[0, 0, 1, 0] -> u=x v=125  point (X,Y)=(0,125)  on C: 1  t=4Y/125+5=9 issquare=1
+[0, 0, -1, 0] -> u=x v=-125  point (X,Y)=(0,-125)  on C: 1  t=4Y/125+5=1 issquare=1
+[0, 0, 0, 1] -> u=x - 5 v=125  point (X,Y)=(5,125)  on C: 1  t=4Y/125+5=9 issquare=1
+[0, 0, 0, -1] -> u=x - 5 v=-125  point (X,Y)=(5,-125)  on C: 1  t=4Y/125+5=1 issquare=1
+[1, 1, 1, 1] -> u=x - 10 v=-125  point (X,Y)=(10,-125)  on C: 1  t=4Y/125+5=1 issquare=1
+[-1, -1, -1, -1] -> u=x - 10 v=125  point (X,Y)=(10,125)  on C: 1  t=4Y/125+5=9 issquare=1
+[1, 0, 2, 2] -> u=x - 15 v=625  point (X,Y)=(15,625)  on C: 1  t=4Y/125+5=25 issquare=1
+[-1, 1, 1, -1] -> u=x - 35 v=6875  point (X,Y)=(35,6875)  on C: 1  t=4Y/125+5=225 issquare=1

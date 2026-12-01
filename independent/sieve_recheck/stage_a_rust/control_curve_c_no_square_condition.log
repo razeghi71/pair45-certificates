@@ -1,0 +1,74 @@
+# 9587 primes with #J; B exps [8, 5, 3, 3, 2, 2, 2, 2, 2, 1, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]; ratio 5
+# order checks (point count + Weil bounds + m*R = 0) failures: 0
+# useful primes: 816 (t=734.4s)
+# tables built: 28801834 classes, t=734.4s
+# CONTROL: no square condition, q >= 7, 16 start cosets, 18 rational points of C must survive
+# all W accepted at every prime
+lift  1 l=2 to 2: tests=487 #S=240 (distinct 240) #Wmod=17 allW=true S==W:false log10B=0.60 dt=0.2s
+lift  2 l=3 to 1: tests=426 #S=2212 (distinct 2212) #Wmod=18 allW=true S==W:false log10B=1.08 dt=0.2s
+lift  3 l=3 to 2: tests=204 #S=19066 (distinct 19066) #Wmod=18 allW=true S==W:false log10B=1.56 dt=0.1s
+lift  4 l=5 to 1: tests=308 #S=178216 (distinct 178216) #Wmod=18 allW=true S==W:false log10B=2.26 dt=0.4s
+lift  5 l=7 to 1: tests=272 #S=465284 (distinct 465284) #Wmod=18 allW=true S==W:false log10B=3.10 dt=2.9s
+lift  6 l=29 to 1: tests=80 #S=32706 (distinct 32706) #Wmod=18 allW=true S==W:false log10B=4.56 dt=633.7s
+lift  7 l=17 to 1: tests=125 #S=26 (distinct 26) #Wmod=18 allW=true S==W:false log10B=5.79 dt=5.3s
+lift  8 l=13 to 1: tests=149 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=6.91 dt=0.1s
+lift  9 l=11 to 1: tests=161 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=7.95 dt=0.1s
+lift 10 l=37 to 1: tests=76 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=9.52 dt=0.1s
+lift 11 l=19 to 1: tests=104 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=10.80 dt=0.0s
+lift 12 l=41 to 1: tests=51 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=12.41 dt=0.0s
+lift 13 l=23 to 1: tests=97 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=13.77 dt=0.1s
+lift 14 l=31 to 1: tests=84 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=15.26 dt=0.1s
+lift 15 l=2 to 3: tests=318 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=15.56 dt=0.1s
+lift 16 l=59 to 1: tests=42 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=17.33 dt=0.0s
+lift 17 l=47 to 1: tests=53 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=19.01 dt=0.0s
+lift 18 l=53 to 1: tests=50 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=20.73 dt=0.0s
+lift 19 l=5 to 2: tests=110 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=21.43 dt=0.0s
+lift 20 l=61 to 1: tests=49 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=23.21 dt=0.0s
+lift 21 l=107 to 1: tests=35 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=25.24 dt=0.0s
+lift 22 l=67 to 1: tests=47 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=27.07 dt=0.0s
+lift 23 l=71 to 1: tests=45 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=28.92 dt=0.0s
+lift 24 l=79 to 1: tests=38 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=30.82 dt=0.0s
+lift 25 l=7 to 2: tests=75 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=31.66 dt=0.0s
+lift 26 l=2 to 4: tests=182 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=31.96 dt=0.1s
+lift 27 l=101 to 1: tests=34 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=33.97 dt=0.0s
+lift 28 l=137 to 1: tests=34 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=36.11 dt=0.0s
+lift 29 l=43 to 1: tests=47 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=37.74 dt=0.0s
+lift 30 l=73 to 1: tests=37 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=39.60 dt=0.0s
+lift 31 l=199 to 1: tests=25 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=41.90 dt=0.0s
+lift 32 l=89 to 1: tests=33 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=43.85 dt=0.0s
+lift 33 l=149 to 1: tests=28 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=46.02 dt=0.0s
+lift 34 l=113 to 1: tests=28 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=48.08 dt=0.0s
+lift 35 l=83 to 1: tests=33 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=50.00 dt=0.0s
+lift 36 l=3 to 3: tests=90 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=50.47 dt=0.0s
+lift 37 l=103 to 1: tests=25 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=52.49 dt=0.0s
+lift 38 l=157 to 1: tests=28 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=54.68 dt=0.0s
+lift 39 l=131 to 1: tests=25 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=56.80 dt=0.0s
+lift 40 l=97 to 1: tests=27 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=58.79 dt=0.0s
+lift 41 l=139 to 1: tests=27 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=60.93 dt=0.0s
+lift 42 l=181 to 1: tests=22 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=63.19 dt=0.0s
+lift 43 l=2 to 5: tests=105 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=63.49 dt=0.0s
+lift 44 l=109 to 1: tests=24 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=65.52 dt=0.0s
+lift 45 l=127 to 1: tests=22 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=67.63 dt=0.0s
+lift 46 l=197 to 1: tests=18 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=69.92 dt=0.0s
+lift 47 l=151 to 1: tests=20 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=72.10 dt=0.0s
+lift 48 l=163 to 1: tests=16 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=74.31 dt=0.0s
+lift 49 l=167 to 1: tests=17 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=76.54 dt=0.0s
+lift 50 l=13 to 2: tests=25 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=77.65 dt=0.0s
+lift 51 l=193 to 1: tests=15 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=79.94 dt=0.0s
+lift 52 l=191 to 1: tests=15 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=82.22 dt=0.0s
+lift 53 l=5 to 3: tests=25 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=82.92 dt=0.0s
+lift 54 l=173 to 1: tests=14 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=85.15 dt=0.0s
+lift 55 l=179 to 1: tests=13 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=87.41 dt=0.0s
+lift 56 l=2 to 6: tests=55 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=87.71 dt=0.0s
+lift 57 l=17 to 2: tests=16 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=88.94 dt=0.0s
+lift 58 l=3 to 4: tests=33 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=89.42 dt=0.0s
+lift 59 l=7 to 3: tests=19 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=90.26 dt=0.0s
+lift 60 l=19 to 2: tests=12 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=91.54 dt=0.0s
+lift 61 l=11 to 2: tests=13 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=92.58 dt=0.0s
+lift 62 l=2 to 7: tests=30 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=92.88 dt=0.0s
+lift 63 l=3 to 5: tests=16 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=93.36 dt=0.0s
+lift 64 l=2 to 8: tests=18 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=93.66 dt=0.0s
+lift 65 l=31 to 2: tests=7 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=95.15 dt=0.0s
+lift 66 l=23 to 2: tests=7 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=96.51 dt=0.0s
+lift 67 l=37 to 2: tests=6 #S=18 (distinct 18) #Wmod=18 allW=true S==W:true log10B=98.08 dt=0.1s
+# final B = 2^8*3^5*5^3*7^3*11^2*13^2*17^2*19^2*23^2*29^1*31^2*37^2*41^1*43^1*47^1*53^1*59^1*61^1*67^1*71^1*73^1*79^1*83^1*89^1*97^1*101^1*103^1*107^1*109^1*113^1*127^1*131^1*137^1*139^1*149^1*151^1*157^1*163^1*167^1*173^1*179^1*181^1*191^1*193^1*197^1*199^1  total t=1380.0s

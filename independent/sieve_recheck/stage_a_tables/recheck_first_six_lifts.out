@@ -1,0 +1,7 @@
+useful primes: 848  with comps in {2,3,5,7,29}: 836
+lift l=2 to 2: tests=738 #S=64 (main run: 64)  #Wmod=12 all W survive=True  S==W mod B: False
+lift l=3 to 1: tests=447 #S=213 (main run: 213)  #Wmod=12 all W survive=True  S==W mod B: False
+lift l=3 to 2: tests=447 #S=327 (main run: 327)  #Wmod=12 all W survive=True  S==W mod B: False
+lift l=5 to 1: tests=318 #S=796 (main run: 796)  #Wmod=12 all W survive=True  S==W mod B: False
+lift l=7 to 1: tests=279 #S=15 (main run: 15)  #Wmod=12 all W survive=True  S==W mod B: False
+lift l=29 to 1: tests=84 #S=12 (main run: 12)  #Wmod=12 all W survive=True  S==W mod B: True

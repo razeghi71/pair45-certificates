@@ -1,0 +1,22 @@
+{
+  "title": "Certificates for \"Columns 4 and 5 of Pascal's triangle meet only at 126\"",
+  "upload_type": "software",
+  "description": "Code, run logs and certificates for the paper \"Columns 4 and 5 of Pascal's triangle meet only at 126\". It proves that C(x,4) = C(y,5) has exactly 24 integer solutions: with x >= 4, y >= 5 the only ones are (4,5) and (9,9). Method: 2-descent (rank 4), an explicit Baker bound and a Mordell-Weil sieve (Bugeaud-Mignotte-Siksek-Stoll-Tengely). Produced with AI assistance and cross-checked by independent AI-written implementations; not yet checked by a human specialist. Code: MIT; paper and data: CC BY 4.0.",
+  "creators": [
+    {
+      "name": "Razeghi, Mohammad",
+      "affiliation": "Independent researcher",
+      "orcid": "0009-0005-1046-1155"
+    }
+  ],
+  "keywords": [
+    "equal binomial coefficients",
+    "Diophantine equations",
+    "genus 2 curves",
+    "Mordell-Weil sieve",
+    "Baker's method",
+    "Pascal's triangle"
+  ],
+  "license": "MIT",
+  "access_right": "open"
+}
