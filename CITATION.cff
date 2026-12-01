@@ -9,3 +9,5 @@ license:
   - MIT
   - CC-BY-4.0
 repository-code: "https://github.com/razeghi71/pair45-certificates"
+doi: "10.5281/zenodo.24730958"
+version: "1.0"

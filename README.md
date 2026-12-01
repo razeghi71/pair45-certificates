@@ -5,6 +5,9 @@ Code and certificates for the paper
 > M. Razeghi, *Columns 4 and 5 of Pascal's triangle meet only at 126* (2026),
 > [`paper/paper.pdf`](paper/paper.pdf) (source [`paper/paper.tex`](paper/paper.tex)).
 
+Archived at Zenodo: [doi:10.5281/zenodo.24730958](https://doi.org/10.5281/zenodo.24730958) (all versions;
+version 1.0 is [doi:10.5281/zenodo.24730959](https://doi.org/10.5281/zenodo.24730959)).
+
 **Theorem.** The only integer solutions of `C(x,4) = C(y,5)` with `x ≥ 4`, `y ≥ 5` are `(4,5)` and
 `(9,9)`. So `126 = C(9,4) = C(9,5)` is the only integer greater than 1 in both column 4 and
 column 5 of Pascal's triangle.
